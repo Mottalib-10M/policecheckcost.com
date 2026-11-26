@@ -34,12 +34,17 @@
    "https://www.legislation.gov.au/C1914A00012/latest/text",
    "Federal Register of Legislation, Crimes Act 1914, Part VIIC (ss 85ZL, 85ZM, 85ZV, 85ZZH), compilation No. 167",
    "2026-08-27"
+  ],
+  "waVolunteer": [
+   "https://www.wa.gov.au/government/publications/volunteer-national-police-certificate-program",
+   "WA Government, Volunteer National Police Certificate Program",
+   "2026-07-15"
   ]
  },
  "providers": {
   "afp": {
-   "name": "Australian Federal Police (any state, and the ACT)",
-   "short": "AFP",
+   "name": "Australian Federal Police",
+   "short": "Federal Police (AFP)",
    "fee": 57,
    "vol": null,
    "fingerprints": 114,
@@ -51,8 +56,8 @@
     15,
     30
    ],
-   "from": "",
-   "src": "afpNpc"
+   "src": "afpNpc",
+   "contactDays": 15
   },
   "vic": {
    "name": "Victoria Police",
@@ -67,9 +72,10 @@
     20,
     null
    ],
-   "from": "2026-07-01",
    "src": "vicFees",
-   "livescan": 245.2
+   "livescan": 245.2,
+   "updated": "2026-06-30",
+   "volNote": "you need the Community Volunteer Fee number that Victoria Police gave the organisation or school"
   },
   "wa": {
    "name": "WA Police Force",
@@ -80,8 +86,10 @@
     0,
     10
    ],
-   "from": "2026-07-01",
-   "src": "waFees"
+   "src": "waFees",
+   "updated": "2026-07-01",
+   "contactDays": 15,
+   "volNote": "the organisation must be registered with the Volunteer National Police Certificate Program: it submits the application and is billed by WA Police"
   },
   "tas": {
    "name": "Tasmania Police (through Service Tasmania)",
@@ -92,8 +100,10 @@
     5,
     10
    ],
-   "from": "",
-   "src": "tasNpc"
+   "src": "tasNpc",
+   "avg": true,
+   "contact": "Service Tasmania",
+   "volNote": "the organisation must be approved for the concession rate before you lodge your form"
   }
  },
  "spent": {

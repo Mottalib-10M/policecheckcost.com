@@ -18,10 +18,11 @@ export default (): MiniSpec => ({
     const id = AU_IDS[v.prov - 1], p = au(id), f = auFee(id, v.vol === 1), fp = v.fp === 1 && p.fingerprints;
     const fee = fp ? p.fingerprints! : f.fee;
     const rows: Array<[string, string]> = [['Rate applied', fp ? 'name and fingerprint check' : f.volunteerRate ? 'volunteer rate' : v.vol === 1 ? 'standard (no volunteer rate published)' : 'standard']];
-    rows.push(['Usual wait', auDaysText(fp && p.fpDays ? p.fpDays : p.days)]);
-    if (p.from) rows.push(['Fee in force since', displayDate(p.from, 'en-GB')]);
+    rows.push(['Usual wait', fp && p.fpDays ? auDaysText(p.fpDays) : auDaysText(p.days, p.avg)]);
+    if (f.volunteerRate && !fp && p.volNote) rows.push(['To get this rate', p.volNote]);
+    if (p.updated) rows.push(['Fee page last updated', displayDate(p.updated, 'en-GB')]);
     return { head: [`${p.short} fee`, aud(fee)], rows,
-      note: 'Public fee paid to the police service. Online providers accredited by the ACIC charge their own price.',
+      note: 'Public fee of the police service. Private websites set their own prices, which are not checked here.',
       sources: src(p.src as never), official: official(p.src as never) };
   },
 });

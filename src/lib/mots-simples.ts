@@ -6,7 +6,7 @@
  */
 const MOTS: Array<[RegExp, string]> = [
   [/\bspent\b/i, 'treated by law as if it had not happened, so it need not be declared for most purposes'],
-  [/\brecord suspension\b/i, 'a decision of the Parole Board of Canada that keeps a criminal record apart from other records (formerly called a pardon)'],
+  [/\brecord suspension\b/i, 'a decision of the Parole Board of Canada that keeps a criminal record apart from other records; it used to be called a pardon'],
   [/\bsummary conviction\b/i, 'in Canada, the less serious way a case is tried'],
   [/\bindictable\b/i, 'in Canada, the more serious way a case is tried'],
   [/\bDistrict Court\b/, 'the lowest criminal court in Ireland'],

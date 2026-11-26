@@ -15,7 +15,7 @@ export default defineGuide({
     faqs: (h) => [
       { q: 'Why is my RCMP check taking so long?', open: true, a: `Because the file has gone to manual processing, usually after a possible match with a record. The RCMP then allows ${slow(h)} business days. Missing information, or questions the RCMP must put to a local police service, can add time on top.` },
       { q: 'Can I speed up an RCMP criminal record check?', a: 'Not by paying more: there is no express service on the RCMP fee page. Sending complete information, and answering any question from your local police quickly, avoids extra delay. Electronic fingerprints are timed on the RCMP page; even then some files need manual processing.' },
-      { q: 'Does a possible match mean I have a record?', a: 'No. It means someone with a similar name and date of birth has one, or that your own details need checking by hand. The result will say what, if anything, is yours. Fingerprints are what allow the RCMP to tell the two apart.' },
+      { q: 'Does a possible match mean I have a record?', a: 'Not necessarily. The RCMP gives its long processing time for files with manual processing “and/or” a possible match to a criminal record, and says manual steps can be involved even when prints are sent electronically. Only the result says what, if anything, is on file under your prints.' },
     ],
     body: (h) => `
 <h2>RCMP criminal record check: the two published times</h2>
@@ -23,7 +23,7 @@ ${h.table(['Situation', 'Published time'], [['No match', `${fast(h)} business da
 <p>From the ${h.src('rcmpFees', 'RCMP processing times and fees page')}. Weekends and public holidays are not business days.</p>
 
 <h2>Counting your days</h2>
-<p>Count from the day your prints were sent, not from the day you booked. Skip weekends and statutory holidays. When you pass the short figure without an answer, plan for the long one; when you pass the long one, contact the service that took your prints with your reference.</p>
+<p>Count from the day your prints were sent, not from the day you booked. Skip weekends and statutory holidays. When you pass the short figure without an answer, plan for the long one; when you pass the long one, contact the RCMP’s fingerprint service (CCRTIS): it asks to be contacted only once the published time has passed. Results are mailed, so allow for delivery by Canada Post.</p>
 
 <h2>Which check you asked for</h2>
 <p>The time is the same whatever the purpose, but what the result shows is not: see the ${h.src('rcmpTypes', 'RCMP list of purposes')} or our page on the certified check.</p>

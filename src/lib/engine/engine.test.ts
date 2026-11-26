@@ -24,7 +24,8 @@ describe('Australie', () => {
   it('délais en mots', () => {
     expect(auDaysText([10, null])).toBe('at least 10 business days');
     expect(auDaysText([5, 10])).toBe('5 to 10 business days');
-    expect(auDaysText([2, 2])).toBe('most within 48 hours');
+    expect(auDaysText([5, 10], true)).toBe('on average 5 days with no record, 10 days with a record');
+    expect(auDaysText([2, 2])).toBe('most checks within 48 hours');
   });
 });
 
@@ -68,6 +69,9 @@ describe('Irlande', () => {
     expect(ieSpent(s).spent).toBe(true);
     expect(ieSpent({ ...s, prisonMonths: 13 }).reasons).toEqual(['sentence']);
     expect(ieSpent({ ...s, districtCourt: true, prisonMonths: 24 }).spent).toBe(true);
+    // « excluded sentence » : seulement une peine d'un tribunal autre que le District Court (s. 4)
+    expect(ieSpent({ ...s, excluded: true }).reasons).toEqual(['sentence']);
+    expect(ieSpent({ ...s, districtCourt: true, excluded: true }).spent).toBe(true);
     expect(ieSpent({ ...s, otherConvictions: true }).reasons).toEqual(['count']);
     expect(ieSpent({ ...s, otherConvictions: true, minorOffence: true, districtCourt: true }).spent).toBe(true);
     expect(ieSpent({ ...s, years: 3 }).left).toBe(4);

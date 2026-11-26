@@ -107,6 +107,19 @@
    },
    "published": "2026-09-09"
   },
+  "nzPoliceClear": {
+   "url": "https://www.justice.govt.nz/criminal-records/police-clearance/",
+   "label": {
+    "en": "Ministry of Justice (NZ), Police clearances and vetting"
+   },
+   "published": "2020-03-11"
+  },
+  "nzPoliceVetting": {
+   "url": "https://www.police.govt.nz/advice-services/businesses-and-organisations/nz-police-vetting-service",
+   "label": {
+    "en": "New Zealand Police, NZ Police Vetting Service"
+   }
+  },
   "afpNpc": {
    "url": "https://www.afp.gov.au/our-services/national-police-checks",
    "label": {
@@ -153,13 +166,20 @@
     "en": "Federal Register of Legislation, Crimes Act 1914, Part VIIC (ss 85ZL, 85ZM, 85ZV, 85ZZH), compilation No. 167"
    },
    "published": "2026-08-27"
+  },
+  "waVolunteer": {
+   "url": "https://www.wa.gov.au/government/publications/volunteer-national-police-certificate-program",
+   "label": {
+    "en": "WA Government, Volunteer National Police Certificate Program"
+   },
+   "published": "2026-07-15"
   }
  },
  "au": {
   "providers": {
    "afp": {
-    "name": "Australian Federal Police (any state, and the ACT)",
-    "short": "AFP",
+    "name": "Australian Federal Police",
+    "short": "Federal Police (AFP)",
     "fee": 57,
     "vol": null,
     "fingerprints": 114,
@@ -171,8 +191,8 @@
      15,
      30
     ],
-    "from": "",
-    "src": "afpNpc"
+    "src": "afpNpc",
+    "contactDays": 15
    },
    "vic": {
     "name": "Victoria Police",
@@ -187,9 +207,10 @@
      20,
      null
     ],
-    "from": "2026-07-01",
     "src": "vicFees",
-    "livescan": 245.2
+    "livescan": 245.2,
+    "updated": "2026-06-30",
+    "volNote": "you need the Community Volunteer Fee number that Victoria Police gave the organisation or school"
    },
    "wa": {
     "name": "WA Police Force",
@@ -200,8 +221,10 @@
      0,
      10
     ],
-    "from": "2026-07-01",
-    "src": "waFees"
+    "src": "waFees",
+    "updated": "2026-07-01",
+    "contactDays": 15,
+    "volNote": "the organisation must be registered with the Volunteer National Police Certificate Program: it submits the application and is billed by WA Police"
    },
    "tas": {
     "name": "Tasmania Police (through Service Tasmania)",
@@ -212,8 +235,10 @@
      5,
      10
     ],
-    "from": "",
-    "src": "tasNpc"
+    "src": "tasNpc",
+    "avg": true,
+    "contact": "Service Tasmania",
+    "volNote": "the organisation must be approved for the concession rate before you lodge your form"
    }
   },
   "spent": {
@@ -264,6 +289,7 @@
    "years": 7,
    "adultAge": 18,
    "maxPrisonMonths": 12,
+   "suspendedMaxYears": 2,
    "src": "ieSpentAct"
   }
  },
@@ -277,6 +303,14 @@
   "cleanSlate": {
    "years": 7,
    "src": "nzCleanSlate"
+  },
+  "vetting": {
+   "serviceDays": 20,
+   "asOf": "2026-11-22",
+   "shareAtService": 0.2626,
+   "laterDays": 35,
+   "shareByLater": 0.9634,
+   "src": "nzPoliceVetting"
   }
  }
 }

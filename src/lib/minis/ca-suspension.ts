@@ -8,8 +8,8 @@ export default (): MiniSpec => ({
   title: 'When can I apply for a record suspension (pardon)?',
   cta: 'Which Canadian check shows what',
   inputs: [
-    { id: 'era', label: 'When was your first offence?', def: 0, choisir: 'Choose the date', options: [{ value: '1', label: 'On or after 13 March 2012' }, { value: '2', label: '29 June 2010 to 12 March 2012' }, { value: '3', label: 'Before 29 June 2010' }] },
-    { id: 'ind', label: 'How was it prosecuted?', def: 0, choisir: 'Choose', options: [{ value: '1', label: 'Summary conviction' }, { value: '2', label: 'Indictment, or not sure' }] },
+    { id: 'era', label: 'When did you commit your first offence?', help: 'The date of the offence, not the date of the sentence.', def: 0, choisir: 'Choose the date', options: [{ value: '1', label: 'On or after 13 March 2012' }, { value: '2', label: '29 June 2010 to 12 March 2012' }, { value: '3', label: 'Before 29 June 2010' }] },
+    { id: 'ind', label: 'How was it prosecuted?', help: 'The court can tell you. If it cannot, the longer wait applies.', def: 0, choisir: 'Choose', options: [{ value: '1', label: 'Summary conviction (the less serious way)' }, { value: '2', label: 'Indictment (the more serious way), or not sure' }] },
     { id: 'years', label: 'Years since you finished every sentence (fine, probation, prison)', def: P.exemple.valeurs.years, max: 80, unit: 'years', remember: 'policecheckcost-annees' },
     { id: 'sch1', label: 'Convicted of an offence listed in Schedule 1 of the Criminal Records Act?', def: 0, options: yesNo(), avance: true },
     { id: 'many', label: 'More than three indictable offences, each with 2 years’ prison or more?', def: 0, options: yesNo(), avance: true },
@@ -19,13 +19,13 @@ export default (): MiniSpec => ({
     if (!v.era || !v.ind) return { head: ['Record suspension', ''], rows: [], vide: true };
     const era = ERAS[v.era - 1], r = caSuspension({ era, indictable: v.ind === 2, yearsSinceSentence: v.years, schedule1: v.sch1 === 1, manyIndictable: v.many === 1 });
     const range = P.ca.suspension.waits.midRange;
-    const head: [string, string] = r.barred ? ['Record suspension', 'Not available'] : r.wait === null ? ['Waiting period', `${range[0]} to ${range[1]} years`] : r.canApply ? ['You can apply', 'Now'] : ['You can apply in', plural(r.left!, 'year')];
+    const head: [string, string] = r.barred ? ['Record suspension', v.many === 1 ? 'Not available' : 'Only by exception'] : r.wait === null ? ['Waiting period', `${range[0]} to ${range[1]} years`] : r.canApply ? ['You can apply', 'Now'] : ['You can apply in', plural(r.left!, 'year')];
     const rows: Array<[string, string]> = [];
     if (r.wait !== null) rows.push(['Waiting period', plural(r.wait, 'year')]);
     rows.push(['Application fee', cad(r.fee)], ['Also budget for', 'fingerprints, a copy of your record, court documents and a local police check']);
     return { head, rows, verdict: true,
       alert: r.barred ? 'Offences after 12 March 2012: a Schedule 1 offence (unless its exception criteria are met) or more than three indictable offences with 2 years’ prison each rule a suspension out.' : r.wait === null ? 'For a first offence in this period, the wait depends on the offence (10 years for a serious personal injury offence): the Parole Board confirms it.' : undefined,
-      note: 'The wait starts only when every part of every sentence is over, fines and probation included.',
+      note: 'The wait starts only when every part of every sentence is over, fines and probation included. Convicted only of simple possession of cannabis? Special rules apply: see the Parole Board page.',
       sources: `${src('pbcEligible')} · ${src('cra')} · ${src('pbcApply')}`, official: official('pbcApply') };
   },
 });

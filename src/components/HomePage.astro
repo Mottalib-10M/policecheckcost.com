@@ -18,7 +18,7 @@ const x = HOME[lang];
 const H = helpers(lang);
 const path = route('home', lang);
 const faqs = x.faqs(H);
-const keys: SourceKey[] = ['afpNpc', 'vicFees', 'waFees', 'tasNpc', 'crimesAct', 'rcmpFees', 'rcmpVsc', 'pbcEligible', 'gardaVetting', 'nvbAct', 'ieSpentAct', 'nzOwn', 'nzCleanSlate'];
+const keys: SourceKey[] = ['afpNpc', 'vicFees', 'waFees', 'tasNpc', 'crimesAct', 'rcmpFees', 'rcmpVsc', 'pbcEligible', 'gardaVetting', 'nvbAct', 'ieSpentAct', 'nzOwn', 'nzCleanSlate', 'nzPoliceVetting'];
 const sources = keys.map((k) => ({ name: P.sources[k].label.en, url: P.sources[k].url, published: (P.sources[k] as { published?: string }).published, retrieved: P.retrieved_at }));
 const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
 ---

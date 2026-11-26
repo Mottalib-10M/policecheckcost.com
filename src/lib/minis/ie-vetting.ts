@@ -6,16 +6,16 @@ const OFF: IeOffence[] = ['traffic', 'publicOrder', 'other', 'excluded'];
 const WHY: Record<string, string> = {
   court: 'only District Court convictions can be filtered out',
   age: 'this filter covers offences committed at 18 or over; offences committed younger follow other rules',
-  excluded: 'assault, drugs (beyond a first possession), firearms, domestic violence, serious public order and sexual offences are always disclosed',
+  excluded: 'offences against the person such as assault, sexual offences, drugs (beyond a first possession), firearms, domestic violence, child cruelty and serious public order offences are always disclosed',
   time: 'less than 7 years since the conviction',
   sentence: 'the sentence is not yet fully served or paid',
-  count: 'with more than one conviction, the filter does not apply (road traffic and minor public order convictions excepted)',
+  count: 'with more than one conviction, the filter does not apply (convictions for road traffic, other than dangerous driving, and minor public order excepted)',
 };
 export default (): MiniSpec => ({
   title: 'Will my conviction appear on my Garda vetting?',
   cta: 'Garda vetting, step by step',
   inputs: [
-    { id: 'off', label: 'What was the offence?', def: 0, choisir: 'Choose the type', options: [{ value: '1', label: 'Road traffic (not dangerous driving causing death or harm)' }, { value: '2', label: 'Minor public order (drunk in public, threatening behaviour)' }, { value: '3', label: 'Another offence (theft, criminal damage…)' }, { value: '4', label: 'Assault, drugs, firearms, sexual or domestic violence' }] },
+    { id: 'off', label: 'What was the offence?', def: 0, choisir: 'Choose the type', options: [{ value: '1', label: 'Road traffic (not dangerous driving)' }, { value: '2', label: 'Minor public order (drunk in public, threatening behaviour)' }, { value: '4', label: 'Assault, drugs, firearms, sexual or domestic violence' }, { value: '3', label: 'Another offence (dangerous driving, theft…)' }] },
     yearsInput('Years since the conviction'),
     { id: 'dc', label: 'Convicted in the District Court?', def: 1, options: yesNo() },
     { id: 'adult', label: 'Aged 18 or over at the time of the offence?', def: 1, options: yesNo() },

@@ -29,7 +29,7 @@ export default (): MiniSpec => ({
     rows.push(['Applies', 'automatically, with no application']);
     return { head: ['Your record', r.concealed ? 'Hidden' : 'Visible'], rows, verdict: true,
       alert: 'Clean Slate does not apply outside New Zealand: for a visa abroad you may have to give your full record.',
-      note: 'Some jobs (police, prisons, judges, national security) can still ask for the full record.',
-      sources: src('nzCleanSlate'), official: official('nzCleanSlate', 'Ministry of Justice: Clean Slate') };
+      note: 'Some jobs (police, prisons, judges, national security) can still ask for the full record. Police vetting, which only an approved organisation can request, can also include other contact you have had with the police.',
+      sources: `${src('nzCleanSlate')} · ${src('nzPoliceClear')}`, official: official('nzCleanSlate', 'Ministry of Justice: Clean Slate') };
   },
 });

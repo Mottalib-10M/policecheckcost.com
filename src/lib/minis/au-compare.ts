@@ -10,7 +10,7 @@ export default (): MiniSpec => ({
   run: (v) => {
     const r = auRank(v.vol === 1), best = r[0];
     return { head: [`Cheapest: ${au(best.id).short}`, aud(best.fee)],
-      rows: r.map((x) => [au(x.id).short, `${aud(x.fee)} · ${auDaysText(au(x.id).days)}`] as [string, string]),
-      note: 'The AFP takes applications from every state. Before paying a state police service, check on its page that it accepts your application.' };
+      rows: r.map((x) => [au(x.id).short, `${aud(x.fee)} · ${auDaysText(au(x.id).days, au(x.id).avg)}`] as [string, string]),
+      note: 'Who can apply: the AFP, anyone; Victoria Police, for work or volunteering in Victoria; Tasmania Police, residents of Tasmania or employees based there; WA Police, anyone with an Australian address. A volunteer rate needs an organisation registered with that police service.' };
   },
 });

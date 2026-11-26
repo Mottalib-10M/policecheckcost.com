@@ -8,12 +8,16 @@ import type { Devise } from '../format';
 
 export type AuId = keyof typeof P.au.providers;
 export const AU_IDS = Object.keys(P.au.providers) as AuId[];
-export interface AuProvider { name: string; short: string; fee: number; vol: number | null; fingerprints?: number; days: Array<number | null>; fpDays?: Array<number | null>; from: string; src: string }
-/** Délai publié en jours ouvrables, en mots (« 5 to 10 business days », « at least 10 business days »). */
-export function auDaysText(d: Array<number | null>): string {
+/** `updated` : date de mise à jour affichée par la page des frais (jamais une date d'effet déduite) ; `contactDays` :
+ *  jours ouvrables que le service demande d'attendre avant de le relancer ; `avg` : délais publiés comme des moyennes,
+ *  en jours (Tasmanie : sans casier / avec casier) ; `contact` : qui relancer si ce n'est pas la police elle-même. */
+export interface AuProvider { name: string; short: string; fee: number; vol: number | null; fingerprints?: number; days: Array<number | null>; fpDays?: Array<number | null>; updated?: string; contactDays?: number; avg?: boolean; contact?: string; volNote?: string; src: string }
+/** Délai publié, en mots (« at least 10 business days », « on average 5 days with no record, 10 days with a record »). */
+export function auDaysText(d: Array<number | null>, avg = false): string {
   const [lo, hi] = d;
+  if (avg) return `on average ${lo} days with no record, ${hi} days with a record`;
   if (hi === null) return `at least ${lo} business days`;
-  if (lo === hi) return lo === 2 ? 'most within 48 hours' : `${lo} business days`;
+  if (lo === hi) return lo === 2 ? 'most checks within 48 hours' : `${lo} business days`;
   return lo === 0 ? `minutes online, up to ${hi} business days` : `${lo} to ${hi} business days`;
 }
 export const au = (id: AuId): AuProvider => P.au.providers[id] as unknown as AuProvider;
@@ -73,14 +77,16 @@ export function ieVetting(o: { districtCourt: boolean; adult: boolean; offence: 
   return { disclosed: reasons.length > 0, reasons, left: Math.max(0, v.years - o.years) };
 }
 
-/** Irlande, Spent Convictions Act 2016, s. 5 : majeur, 7 ans, peine non exclue (≤ 12 mois de prison hors District
- *  Court, toute peine du District Court ; pas Central Criminal Court ni infraction sexuelle), une seule condamnation
- *  (sauf District Court pour code de la route et ordre public mineur, s. 5(5)). */
+/** Irlande, Spent Convictions Act 2016, s. 5 : majeur, 7 ans, peine non exclue, une seule condamnation (sauf District
+ *  Court pour code de la route hors s. 53 et ordre public mineur, s. 5(5)). « Excluded sentence » (s. 4, relu le
+ *  2026-11-26) : peine prononcée par un tribunal AUTRE que le District Court (a) de plus de 12 mois de prison, (b) pour
+ *  une infraction réservée à la Central Criminal Court, ou (c) pour une infraction sexuelle. Une peine du District
+ *  Court n'est donc jamais « excluded ». */
 export function ieSpent(o: { adult: boolean; years: number; districtCourt: boolean; prisonMonths: number; excluded: boolean; complied: boolean; otherConvictions: boolean; minorOffence: boolean }) {
   const s = P.ie.spent;
   const reasons: string[] = [];
   if (!o.adult) reasons.push('age');
-  if (o.excluded || (!o.districtCourt && o.prisonMonths > s.maxPrisonMonths)) reasons.push('sentence');
+  if (!o.districtCourt && (o.excluded || o.prisonMonths > s.maxPrisonMonths)) reasons.push('sentence');
   if (!o.complied) reasons.push('complied');
   if (o.otherConvictions && !(o.minorOffence && o.districtCourt)) reasons.push('count');
   if (o.years < s.years) reasons.push('time');

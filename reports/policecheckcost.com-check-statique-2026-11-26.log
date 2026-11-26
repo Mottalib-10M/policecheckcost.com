@@ -7,51 +7,51 @@ check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
 > policecheckcost.com@0.1.0 build
 > astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
 
-20:24:24 [types] Generated 17ms
-20:24:24 [build] output: "static"
-20:24:24 [build] mode: "static"
-20:24:24 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/policecheckcost.com/dist/
-20:24:24 [build] Collecting build info...
-20:24:24 [build] ✓ Completed in 33ms.
-20:24:24 [build] Building static entrypoints...
-20:24:25 [vite] ✓ built in 1.17s
-20:24:26 [vite] ✓ built in 604ms
-20:24:26 [build] Rearranging server assets...
+21:19:09 [types] Generated 23ms
+21:19:09 [build] output: "static"
+21:19:09 [build] mode: "static"
+21:19:09 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/policecheckcost.com/dist/
+21:19:09 [build] Collecting build info...
+21:19:09 [build] ✓ Completed in 40ms.
+21:19:09 [build] Building static entrypoints...
+21:19:11 [vite] ✓ built in 1.85s
+21:19:12 [vite] ✓ built in 783ms
+21:19:12 [build] Rearranging server assets...
 
  generating static routes 
-20:24:26   ├─ /404.html (+11ms) 
-20:24:26   ├─ /embed/police-check-finder/index.html (+15ms) 
-20:24:26   ├─ /en/about/index.html (+7ms) 
-20:24:26   ├─ /en/contact/index.html (+8ms) 
-20:24:26   ├─ /en/cookies/index.html (+4ms) 
-20:24:26   ├─ /en/editorial-policy/index.html (+6ms) 
-20:24:26   ├─ /en/legal-notice/index.html (+4ms) 
-20:24:26   ├─ /en/method/index.html (+6ms) 
-20:24:26   ├─ /en/privacy/index.html (+5ms) 
-20:24:26   ├─ /en/widget/index.html (+4ms) 
-20:24:26   ├─ /en/national-police-check/index.html (+18ms) 
-20:24:26   ├─ /en/police-check-online/index.html (+5ms) 
-20:24:26   ├─ /en/apply-for-police-check/index.html (+8ms) 
-20:24:26   ├─ /en/victoria-police-check/index.html (+5ms) 
-20:24:26   ├─ /en/western-australian-police-clearance/index.html (+4ms) 
-20:24:26   ├─ /en/national-police-clearance/index.html (+3ms) 
-20:24:26   ├─ /en/criminal-record-check/index.html (+6ms) 
-20:24:26   ├─ /en/vulnerable-sector-check/index.html (+5ms) 
-20:24:26   ├─ /en/canadian-criminal-record-check/index.html (+5ms) 
-20:24:26   ├─ /en/rcmp-criminal-record-check/index.html (+5ms) 
-20:24:26   ├─ /en/police-information-check/index.html (+7ms) 
-20:24:26   ├─ /en/international-police-check/index.html (+4ms) 
-20:24:26   ├─ /en/how-can-i-get-a-police-clearance/index.html (+4ms) 
-20:24:26   ├─ /en/garda-vetting/index.html (+6ms) 
-20:24:26   ├─ /en/police-vetting/index.html (+5ms) 
-20:24:26   ├─ /en/index.html (+7ms) 
-20:24:26   ├─ /index.html (+5ms) 
-20:24:26 ✓ Completed in 213ms.
+21:19:12   ├─ /404.html (+11ms) 
+21:19:12   ├─ /embed/police-check-finder/index.html (+14ms) 
+21:19:12   ├─ /en/about/index.html (+8ms) 
+21:19:12   ├─ /en/contact/index.html (+8ms) 
+21:19:12   ├─ /en/cookies/index.html (+10ms) 
+21:19:12   ├─ /en/editorial-policy/index.html (+8ms) 
+21:19:12   ├─ /en/legal-notice/index.html (+6ms) 
+21:19:12   ├─ /en/method/index.html (+7ms) 
+21:19:12   ├─ /en/privacy/index.html (+6ms) 
+21:19:12   ├─ /en/widget/index.html (+4ms) 
+21:19:12   ├─ /en/national-police-check/index.html (+18ms) 
+21:19:12   ├─ /en/police-check-online/index.html (+6ms) 
+21:19:12   ├─ /en/apply-for-police-check/index.html (+6ms) 
+21:19:12   ├─ /en/victoria-police-check/index.html (+6ms) 
+21:19:12   ├─ /en/western-australian-police-clearance/index.html (+8ms) 
+21:19:12   ├─ /en/national-police-clearance/index.html (+4ms) 
+21:19:12   ├─ /en/criminal-record-check/index.html (+5ms) 
+21:19:12   ├─ /en/vulnerable-sector-check/index.html (+5ms) 
+21:19:12   ├─ /en/canadian-criminal-record-check/index.html (+4ms) 
+21:19:12   ├─ /en/rcmp-criminal-record-check/index.html (+3ms) 
+21:19:12   ├─ /en/police-information-check/index.html (+7ms) 
+21:19:12   ├─ /en/international-police-check/index.html (+4ms) 
+21:19:12   ├─ /en/how-can-i-get-a-police-clearance/index.html (+4ms) 
+21:19:12   ├─ /en/garda-vetting/index.html (+5ms) 
+21:19:12   ├─ /en/police-vetting/index.html (+5ms) 
+21:19:12   ├─ /en/index.html (+10ms) 
+21:19:12   ├─ /index.html (+6ms) 
+21:19:12 ✓ Completed in 238ms.
 
-20:24:26 [build] ✓ Completed in 2.04s.
-20:24:26 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
-20:24:26 [build] 27 page(s) built in 2.10s
-20:24:26 [build] Complete!
+21:19:12 [build] ✓ Completed in 2.94s.
+21:19:12 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+21:19:12 [build] 27 page(s) built in 3.00s
+21:19:12 [build] Complete!
 typo-nbsp: 0 espace(s) rendue(s) insécable(s) dans 0 page(s)
 check-snippets : 18 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
 
@@ -60,8 +60,8 @@ check-snippets : 18 pages indexables, titres 50-60, descriptions 150-160, ordre 
 
  Test Files  7 passed (7)
       Tests  100 passed (100)
-   Start at  20:24:27
-   Duration  702ms (transform 1.29s, setup 0ms, import 1.70s, tests 376ms, environment 1ms)
+   Start at  21:19:14
+   Duration  1.06s (transform 1.57s, setup 0ms, import 2.31s, tests 481ms, environment 2ms)
 
 typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
 typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
@@ -74,7 +74,7 @@ Identité légale complète, aucune mention provisoire.
 
 . : 26 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
 . : 30 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
-check-sources: 23 source(s), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
+check-sources: 26 source(s), 0 morte(s), 0 injoignable(s), 0 bloquée(s) aux robots
 . : 16 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
 . : 18 pages, 0 avec hreflang, 0 à corriger
 . : site anglophone, contrôle sans objet.
@@ -89,9 +89,10 @@ check-droits : 26 page(s) lues dans dist ; licences citées : aucune ; workflow 
 check-droits : 0 défaut
 check-copie : sans objet (pas de data/textes-sources/*.txt)
   trame        ok         site le plus proche : probatepoa.com (build local) (45 % de blocs en commun)
-  chiffres     ok         date de mise à jour visible · 8 source(s) officielle(s) liée(s)
+  chiffres     ok         date de mise à jour visible · 9 source(s) officielle(s) liée(s)
   credibilite  ok         À propos lié · méthode liée
   reseau       ok         liens vers : aucun site du portefeuille
   publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
-check-regles : 319 accueils comparés, 0 règle(s) KO ou à revoir
+check-regles : 331 accueils comparés, 0 règle(s) KO ou à revoir
 check-motcle : 0/16 page(s) où le terme-clé du titre manque {}
+rc=0

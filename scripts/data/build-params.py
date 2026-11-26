@@ -21,6 +21,8 @@ S = {
  'nzRecords': ('https://www.justice.govt.nz/criminal-records/', 'Ministry of Justice (NZ), Criminal records', None),
  'nzOwn': ('https://www.justice.govt.nz/criminal-records/get-your-own/', 'Ministry of Justice (NZ), Get your own criminal record', '2025-12-18'),
  'nzCleanSlate': ('https://www.justice.govt.nz/criminal-records/clean-slate/', 'Ministry of Justice (NZ), Clean Slate scheme', '2026-09-09'),
+ 'nzPoliceClear': ('https://www.justice.govt.nz/criminal-records/police-clearance/', 'Ministry of Justice (NZ), Police clearances and vetting', '2020-03-11'),
+ 'nzPoliceVetting': ('https://www.police.govt.nz/advice-services/businesses-and-organisations/nz-police-vetting-service', 'New Zealand Police, NZ Police Vetting Service', None),
 }
 AU_SOURCES = {}
 AU = None
@@ -42,11 +44,14 @@ out = {
  },
  'ie': {
    'vetting': {'years': 7, 'adultAge': 18, 'src': 'nvbAct'},
-   'spent': {'years': 7, 'adultAge': 18, 'maxPrisonMonths': 12, 'src': 'ieSpentAct'},
+   'spent': {'years': 7, 'adultAge': 18, 'maxPrisonMonths': 12, 'suspendedMaxYears': 2, 'src': 'ieSpentAct'},
  },
  'nz': {
    'moj': {'fee': 0, 'workingDays': 20, 'oneWeekShare': 0.9, 'src': 'nzOwn'},
    'cleanSlate': {'years': 7, 'src': 'nzCleanSlate'},
+   # NZ Police Vetting Service, lu le 2026-11-26 : niveau de service de 20 jours ouvrés, non tenu au 22/11/2026
+   # (26,26 % des demandes à 20 jours ouvrés, 96,34 % en 35 jours ouvrés).
+   'vetting': {'serviceDays': 20, 'asOf': '2026-11-22', 'shareAtService': 0.2626, 'laterDays': 35, 'shareByLater': 0.9634, 'src': 'nzPoliceVetting'},
  },
 }
 json.dump(out, open(os.path.join(os.path.dirname(__file__), '../../src/data/params-2026.json'), 'w'), ensure_ascii=False, indent=1)

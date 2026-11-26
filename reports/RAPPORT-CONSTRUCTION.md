@@ -52,3 +52,76 @@ mot pour mot dans PLAN-PAGES.md ; une relecture humaine des pages AFP, VIC, WA, 
 3. `BaseLayout.astro` de probatepoa porte en dur la ligne OGL britannique au pied de page ; `check-droits` l'a signalée (corrigé ici en la retirant).
 
 Commit local : voir `git log` (aucun remote, aucun push).
+
+---
+
+# Relecture avant test — 2026-11-26 (brief `BRIEF-RELECTURE.md`)
+
+Méthode : chaque source officielle a été téléchargée en HTML brut (`curl`, sans outil qui résume) et lue mot pour mot ; le
+texte lu est gardé dans `reports/sources-brut/*.txt` (dossier ignoré par check-sources). Aucun CAPTCHA contourné : un 403 reste un 403.
+Plan de test : `reports/PLAN-TEST.md`.
+
+## Confirmé (lu mot pour mot le 2026-11-26)
+| Point | Phrase lue | URL |
+|---|---|---|
+| AFP 57 $ / 114 $ | « Each NPC application costs $57. If you need to supply fingerprints as part of your application, the total cost is $114. Application fees are exempt from GST. » | https://www.afp.gov.au/our-services/national-police-checks |
+| AFP délais | « We complete and post most NPCs within 48 hours » ; « Name and fingerprint NPCs may take 15 to 30 business days. » | idem |
+| AFP validité | « Your certificate is valid from the date of your application… It's up to the organisation asking for the certificate as to how long they will accept it. » | idem |
+| Victoria 91,50 / 31,10 / 245,20 $ | tableau « Standard fee $91.50 », « Reduced fee for a volunteer* $31.10 », « Livescan (National Police and Fingerprint Records Check) $245.20 » ; « Updated 30 June 2026 » | https://www.police.vic.gov.au/national-police-check-fees-charges |
+| Victoria délais | « Allow a minimum of 10 business days from the date you apply. » ; « Allow a minimum of 20 business days… » ; « Updated 19 November 2026 » | https://www.police.vic.gov.au/apply-national-police-check |
+| WA 66,00 / 17,60 $ | « National Police Certificates $66.00 », « Volunteer National Police Certificate $17.60 », « Last updated: 1 July 2026 » | https://www.wa.gov.au/organisation/western-australia-police-force/wa-police-force-information-access-fees |
+| WA délais | « can be delivered in minutes » ; « may take up to 10 business days to process if further investigation is required » ; « The timeframe… is 15 business days, please allow this period to elapse prior to contacting us » | https://wa.gov.au/service/justice/criminal-law/apply-national-police-certificate |
+| Tasmanie 70 / 7 $ | « National Police Record Check – $70.00 » ; « Volunteer (Concession) Police Record Check – $7.00 » | https://www.police.tas.gov.au/services-online/national-police-record-check/ |
+| Crimes Act, Part VIIC | s 85ZL « the period of 5 years… dealt with as a minor » / « 10 years beginning on the day on which the person was convicted » ; s 85ZM(2)(b) « not sentenced to imprisonment for the offence for more than 30 months » ; ss 85ZV, 85ZZH lus | https://www.legislation.gov.au/C1914A00012/latest/text (volume 3, compilation du 27/08/2026) |
+| GRC 25 $, exemptions, 3 / 120 jours | « The federal processing fee is 25 Canadian dollar for each criminal record check » ; « 120 business days » ; « 3 business days or less » | https://www.rcmp.ca/en/criminal-records/criminal-record-checks/processing-times-and-fees |
+| GRC contenu par motif, VSC | tableaux lus (visa = « Conviction information » seule) ; « The hiring organization must make the request » | …/types-certified-criminal-record-checks ; …/vulnerable-sector-checks |
+| Record suspension | 10 / 5 ans (après le 13/03/2012), 5 / 3 ans (avant le 29/06/2010) ; « processing fee of $50.00 » ; CRA s. 4(1) lu (loi à jour au 12/11/2026) | canada.ca (Parole Board, deux pages) ; https://laws-lois.justice.gc.ca/eng/acts/C-47/page-1.html |
+| Irlande s. 14A, ann. 3 | texte lu en entier (révision au 23/06/2026) | https://revisedacts.lawreform.ie/eli/2012/act/47/revised/en/html |
+| Irlande 2016 Act s. 5 et « excluded sentence » | texte lu, recoupé avec la version promulguée | https://revisedacts.lawreform.ie/eli/2016/act/4/revised/en/html ; https://www.irishstatutebook.ie/eli/2016/act/4/section/4/enacted/en/html |
+| Garda vetting | « is not conducted for individual persons on a personal basis » ; frais : « the Minister may… by regulations prescribe fees » | https://vetting.garda.ie/ ; https://vetting.garda.ie/Help/FAQ |
+| NZ MoJ | « It’s free to request a copy of your own criminal record. » ; « within 20 working days » ; « Around 90%… in less than one week » | https://www.justice.govt.nz/criminal-records/get-your-own/ |
+| NZ Clean Slate | les six conditions lues (page du 09/09/2026) | https://www.justice.govt.nz/criminal-records/clean-slate/ |
+
+## Corrigé selon la source
+1. **Victoria, date d'effet** : « from 1 July 2026 » (déduite) retirée partout. Le site affiche « Fee page last updated : 30 June 2026 » et cite « Fees will increase from 1 July each year ». Même traitement pour WA (« Last updated: 1 July 2026 », ce n'est pas une date d'effet). Paramètre `from` → `updated`.
+2. **WA, bénévoles : contradiction levée.** Page lue en plus : https://www.wa.gov.au/government/publications/volunteer-national-police-certificate-program (15/07/2026) : « offers discounted national police checks for registered Western Australian volunteer involving organisations » ; « Certificates cost $17.60… (2026/27) » ; « Registered volunteer involving organisations are billed monthly by the WA Police Force. » Le certificat bénévole passe donc par l'organisme inscrit, qui dépose la demande et paie ; « no discounts or concessions » vaut pour la demande faite soi-même. Page WA et outil réécrits (source `waVolunteer` ajoutée).
+3. **Tasmanie, délais** : la source dit « average turnaround time of 5 days » (sans casier) et « 10 days » (avec), pas « 5 to 10 business days ». Texte et outil corrigés ; demandes déposées en centre Service Tasmania (et non en ligne).
+4. **AFP, empreintes** : le site disait « quand l'identité ne peut être confirmée » (inventé). La source donne deux exemples (agents de sécurité, visas via un agent de migration) et impose la voie postale. Corrigé sur 4 pages.
+5. **« Every public police service takes applications online »** : faux pour la Tasmanie. Corrigé.
+6. **Outil « Is my police check late? »** : ne dit plus « Overdue » après 48 h ; il donne le seuil que la police publie avant d'être relancée (AFP, envoi postal : 15 jours ouvrables ; WA : 15 jours ouvrables ; Tasmanie : s'adresser à Service Tasmania).
+7. **Qui peut demander où** (ajouté, lu) : Victoria « from the state or territory that you plan to work or volunteer in » ; Tasmanie « residents of, or employees based in Tasmania » ; WA adresse postale australienne ; visa / résidence → AFP.
+8. **Irlande, conduite dangereuse** : la s. 53(2) du Road Traffic Act 1961 couvre TOUTE la conduite dangereuse (lu : (a) mort ou blessure grave, (b) « in any other case »), pas seulement « causing death ». Libellés corrigés.
+9. **Irlande, « excluded sentence »** (2016 Act, s. 4) : ne vise que les peines d'un tribunal AUTRE que la District Court (plus de 12 mois, Central Criminal Court, infraction sexuelle) ; une peine de prison de 2 ans ou moins avec sursis total non révoqué ne compte pas. Moteur corrigé (`ieSpent`), 2 tests ajoutés, alerte « get legal advice » pour une infraction sexuelle jugée en District Court.
+10. **Irlande, infractions exclues du filtre 14A** : annexe 3 + infractions sexuelles de l'annexe 1 de la loi de 2016 (s. 14A(5)) ; l'ancienne liste attribuait tout à l'annexe 3. Les 7 ans courent de la date où la peine prend effet.
+11. **Canada** : VSC = « position of trust or authority », le simple contact ne suffit pas ; la date qui compte est celle où la première infraction a été COMMISE ; relance à adresser au CCRTIS ; annexe 1 = « Only by exception » ; renvoi vers la page du Parole Board pour la possession simple de cannabis ; l'explication « possible match = homonyme » (inventée) retirée.
+12. **Nouvelle-Zélande, police vetting** : lu et ajouté (2 sources nouvelles) : https://www.justice.govt.nz/criminal-records/police-clearance/ (« There is no such document as a police clearance certificate in New Zealand » ; le vetting peut inclure tout contact avec la police) et https://www.police.govt.nz/advice-services/businesses-and-organisations/nz-police-vetting-service (agences agréées seulement ; niveau de service de 20 jours ouvrés non tenu au 22/11/2026 : 26,26 % à 20 jours, 96,34 % en 35 jours ; chiffres datés, dans les paramètres).
+
+## Retiré ou marqué « not verified here »
+- **Police certificate irlandais** : garda.ie refuse la lecture (403, certificat TLS). Le NOM du document n'était écrit que de mémoire : retiré de l'outil d'accueil, des 2 outils multi-pays et de 3 pages ; remplacé par « ask your local Garda station… not verified here ».
+- **ACIC** (site injoignable) : « accredited by the ACIC » retiré ; la page dit que le site ne répond d'aucun prestataire privé.
+- Phrases sans source retirées (une dizaine) : « paid in June is charged at the old rate », « a paid casual job… », « the search may stall », « some organisations cover the cost », « bring proof of the purpose », « released under the spent convictions rules of the place… », « none of them searches abroad », etc.
+- **Toujours non lus, donc absents** : NSW et SA (403), QLD (page vide sans JavaScript), NT (404), ACIC (délai dépassé), garda.ie (403), Toronto (403), Ottawa (404). Calgary, OPP et Vancouver ont été lus : aucune de ces pages ne porte un tarif, rien n'a été ajouté.
+
+## Défauts trouvés à la lecture du HTML, corrigés
+- Monnaies : « $57 » à côté de « CAD 25 » sur la même page (`money()` retombait sur en-AU) → « A$57 », « CA$25 », « NZ$ ».
+- Dates : « November 26, 2026 » au pied de page et « 26 November 2026 » dans le texte → jour d'abord partout.
+- Reste de probatepoa.com dans `Hero.astro` : « not a court or government service » → « not a police or government service ».
+- Sigle « AFP » seul sur un bouton → « Federal Police (AFP) » ; « Summary conviction / Indictment » expliqués sur les boutons ; définition de « record suspension » qui se répétait.
+- Description de la page Victoria à 162 caractères → 154.
+
+## Reste à relire par un humain
+- Les pages NSW, QLD, SA, NT, ACIC et garda.ie dans un vrai navigateur (pour ajouter ces États et le certificat irlandais).
+- La lecture littérale de « excluded sentence » pour une infraction sexuelle jugée en District Court (l'outil affiche une alerte).
+- Les annexes 1 (CRA, Canada) et 4 (Clean Slate, « specified offences ») ne sont pas détaillées : l'outil pose la question sans lister les infractions.
+- SERP géolocalisé, volumes page par page, contrôles navigateur, testeurs : phase de test.
+
+## Défauts de factory nouveaux
+4. `src/lib/format.ts` `money()` : `nf(…, 'en')` repasse par `localeDe()` et retombe sur `LOCALE_TAG` (en-AU) ; le commentaire promettait « A$ / CA$ ». Tout site multi-pays repris de probatepoa.com a le même défaut.
+5. `displayDate()` avec `LANG_TAGS = {"en": "en"}` écrit la date à l'américaine au pied de page, alors que les pages passent 'en-GB'.
+6. `scripts/check-sources.mjs` parcourt `reports/` : des pages officielles gardées en preuve y font remonter des centaines de liens morts, sauf dans un dossier nommé `*-brut`, `raw` ou `cache` (à dire dans le brief de relecture).
+
+## État après relecture
+`npm run build` : 27 pages, sans erreur · `npx vitest run` : 100/100 · `npm run check:statique` : rc 0 (check-sources : 26 sources, 0 morte ;
+journal `reports/policecheckcost.com-check-statique-2026-11-26.log`). Sources dans les paramètres : 24 (3 ajoutées : `waVolunteer`,
+`nzPoliceClear`, `nzPoliceVetting`). Aucun navigateur lancé, aucune capture, rien de déployé ; commit local seulement.
+Outils de relecture laissés dans `reports/` : `fetch.sh` (page officielle → texte brut), `lire.py` (texte visible d'une page de `dist/`), `rep.py`.

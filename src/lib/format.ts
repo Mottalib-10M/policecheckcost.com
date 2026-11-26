@@ -67,7 +67,9 @@ export function parseLocaleNumber(input: string, lang?: string): number {
  *  jamais le format machine. Fuseau UTC forcé, sinon la date recule d'un jour à l'ouest de Greenwich.
  *  Le format ISO reste dans l'attribut `datetime` de la balise <time>. */
 export function displayDate(iso: string, langTag: string): string {
-  const s = new Date(`${iso}T00:00:00Z`).toLocaleDateString(langTag, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  // « en » seul donnait « November 26, 2026 » au pied de page et « 26 November 2026 » dans le texte : jour d'abord partout
+  // (Irlande, Australie, Nouvelle-Zélande ; lu sans peine au Canada).
+  const s = new Date(`${iso}T00:00:00Z`).toLocaleDateString(langTag === 'en' ? 'en-GB' : langTag, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   // Français : « 1er novembre », jamais « 1 novembre » (ordinal du premier jour du mois).
   return langTag.startsWith('fr') ? s.replace(/^1 /, '1er ') : s;
 }
@@ -76,7 +78,9 @@ export function displayDate(iso: string, langTag: string): string {
  *  « CA$1,500 », « A$1,999 », « NZ$200 » : le symbole dit le pays sans ambiguïté sur une page qui en compare plusieurs. */
 export type Devise = 'GBP' | 'EUR' | 'CAD' | 'AUD' | 'NZD';
 export function money(value: number, cur: Devise, decimals = 0): string {
-  return nf({ style: 'currency', currency: cur, minimumFractionDigits: decimals, maximumFractionDigits: decimals }, 'en').format(value);
+  // Locale en-GB écrite en toutes lettres : `nf(…, 'en')` retombait sur LOCALE_TAG (en-AU) et donnait « $57 » à côté de
+  // « CAD 25 » sur la même page (relecture du 2026-11-26).
+  return new Intl.NumberFormat('en-GB', { style: 'currency', currency: cur, minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
 }
 /** Montant officiel cité : garde ses centimes s'il en a (« A$175.70 »), sinon entier (§4.1). */
 export const moneyCite = (value: number, cur: Devise) => money(value, cur, Number.isInteger(value) ? 0 : 2);

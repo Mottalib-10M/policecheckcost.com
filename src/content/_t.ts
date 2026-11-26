@@ -6,7 +6,7 @@ export const aud = (h: Helpers, n: number) => h.mc(n, 'AUD');
 export const cad = (h: Helpers, n: number) => h.mc(n, 'CAD');
 export const afpFee = (h: Helpers) => aud(h, A(h, 'afp').fee);
 export const afpFp = (h: Helpers) => aud(h, A(h, 'afp').fingerprints!);
-export const days = (h: Helpers, id: AuId) => h.M.auDaysText(A(h, id).days);
+export const days = (h: Helpers, id: AuId) => h.M.auDaysText(A(h, id).days, A(h, id).avg);
 export const fpDays = (h: Helpers, id: AuId) => h.M.auDaysText(A(h, id).fpDays!);
 export const vol = (h: Helpers, id: AuId) => { const v = A(h, id).vol; return v === null ? '' : aud(h, v); };
 export const rcmp = (h: Helpers) => cad(h, h.P.ca.rcmp.fee);
