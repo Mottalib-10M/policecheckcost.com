@@ -35,7 +35,7 @@ const sources = page.sources.map((k) => ({ name: P.sources[k].label.en, url: P.s
 const cible = page.toolHref ?? 'home';
 const toolHref = ROUTES.some((r) => r.id === cible) && cible !== page.id ? route(cible, lang) : undefined;
 ---
-<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]} dateEnHaut={!!page.lienOutil}>
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
   <Hero h1={x.h1} intro={expliquer(typeof x.intro === 'function' ? x.intro(H) : x.intro)} slot="hero">
     <div id="outil" data-outil class="scroll-mt-24">
       {page.lienOutil
