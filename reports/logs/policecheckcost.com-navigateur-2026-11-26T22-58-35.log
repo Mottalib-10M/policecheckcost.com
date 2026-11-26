@@ -1,0 +1,6 @@
+
+> policecheckcost.com@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs .'
+
+check-layout: menu à 1 024, 1 100, 1 280, 1 440 px, 1 défaut(s) — pages non balayées : corriger le menu d'abord
+  [menu 1024] en-tête trop plein : 69 px de trop dans la barre du menu — intitulés plus courts, moins d'entrées, ou menu ☰ jusqu'à 1 280 px (xl)

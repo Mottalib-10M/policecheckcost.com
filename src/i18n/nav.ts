@@ -10,10 +10,10 @@ const inGroup = (g: Group, lang: Locale) => PAGES.filter((p) => p.group === g).s
 // Menu court par situation (trame 2026-11-25) : rubriques nommées d'après la situation du lecteur, une ligne `sub` chacune ;
 // les pays ne sont plus une rubrique mais un seul choix « Your country » (navChoix). Toutes les pages restent au pied de page.
 const MENU: Array<[string, string, string[]]> = [
-  ['Getting a check', 'Which one, the fee, how long', ['home', 'national-police-check', 'police-check-online', 'apply-for-police-check', 'criminal-record-check', 'how-can-i-get-a-police-clearance']],
-  ['Work with children', 'Vetting and vulnerable sector checks', ['vulnerable-sector-check', 'garda-vetting', 'police-vetting']],
+  ['Get a check', 'Which one, the fee, how long', ['home', 'national-police-check', 'police-check-online', 'apply-for-police-check', 'criminal-record-check', 'how-can-i-get-a-police-clearance']],
+  ['With children', 'Vetting and vulnerable sector checks', ['vulnerable-sector-check', 'garda-vetting', 'police-vetting']],
   ['Old conviction', 'Will it show, and when it stops', ['police-information-check', 'garda-vetting', 'police-vetting']],
-  ['Visa or abroad', 'Certificates and fingerprint checks', ['international-police-check', 'national-police-clearance', 'canadian-criminal-record-check', 'rcmp-criminal-record-check']],
+  ['Visa abroad', 'Certificates and fingerprint checks', ['international-police-check', 'national-police-clearance', 'canadian-criminal-record-check', 'rcmp-criminal-record-check']],
 ];
 const PAYS: Array<[string, string]> = [['national-police-check', 'Australia'], ['victoria-police-check', 'Australia: Victoria'], ['western-australian-police-clearance', 'Australia: Western Australia'], ['criminal-record-check', 'Canada'], ['garda-vetting', 'Ireland'], ['police-vetting', 'New Zealand']];
 export const navCategories = (lang: Locale): NavCategory[] => MENU.map(([l, sub, ids]) => ({ label: l, sub, links: ids.filter((id) => id === 'home' || pageById(id)).map((id) => link(id, lang)) }));
