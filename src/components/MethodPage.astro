@@ -1,0 +1,39 @@
+---
+/** Méthode et sources (page de confiance, RECETTE §8.2) : d'où vient chaque frais, comment les règles sont appliquées, tests, limites. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { money, displayDate } from '../lib/format';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+import { CONTACT_EMAIL } from '../data/site-config';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const d = (iso: string) => displayDate(iso, 'en-GB');
+const title = 'Police check method: how every fee and rule is applied';
+const description = 'Police check method: where each fee and waiting time comes from, how spent convictions, the section 14A filter and Clean Slate are applied, and the tests.';
+const h1 = 'Method and sources';
+const path = route('method', lang);
+const sources = Object.values(P.sources) as Array<{ url: string; label: { en: string }; published?: string }>;
+const cheapest = M.auRank(false)[0];
+const ex = M.auSpent({ minor: false, years: P.exemple.valeurs.years, prisonMonths: 0 });
+const ie = M.ieVetting({ districtCourt: true, adult: true, offence: 'other', years: P.exemple.valeurs.years, complied: true, otherConvictions: false });
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <p>Every fee, waiting time and rule on this site lives in one file, <code>src/data/params-2026.json</code>, read against the official pages on {d(P.retrieved_at)}. No page types a figure by hand: the text and the tools both read that file, so they cannot disagree.</p>
+    <h2>1. Fees</h2>
+    <p>Each fee is copied from the fee page of the police service or ministry that charges it, with the date it took effect when the page gives one. A fee we could not read on the official page is left out rather than taken from a third party: for that reason New South Wales, Queensland, South Australia and the Northern Territory are not listed. Today the cheapest public provider we verified for a paid job is {M.au(cheapest.id).name}, at {money(cheapest.fee, 'AUD', Number.isInteger(cheapest.fee) ? 0 : 2)}.</p>
+    <h2>2. Waiting times</h2>
+    <p>Waiting times are the ones each service publishes, in business days (working days in New Zealand). The tools compare the days you enter with the published figure; they do not count public holidays, which you should add yourself.</p>
+    <h2>3. Old convictions</h2>
+    <p>Each scheme is applied condition by condition, exactly as its statute sets them out: Part VIIC of the Crimes Act 1914 (Commonwealth offences in Australia), section 4 of the Criminal Records Act (record suspensions in Canada), section 14A of the National Vetting Bureau Act 2012 and section 5 of the Spent Convictions Act 2016 (Ireland), and section 7 of the Criminal Records (Clean Slate) Act 2004 (New Zealand). Every condition that fails is named in the result. With the site’s single example (one conviction {P.exemple.valeurs.years} years ago, a fine, no prison), the Commonwealth conviction is {ex.spent ? 'spent' : 'not yet spent'} and the Irish District Court conviction {ie.disclosed ? 'still appears' : 'no longer appears'} on a vetting disclosure.</p>
+    <h2>4. Tests</h2>
+    <p>The engine is covered by automated tests: one per condition of each statute, the boundaries (exactly {P.au.spent.adultYears} years, exactly {P.au.spent.maxPrisonMonths} months of prison), and the ranking of providers. A change that breaks one is not published.</p>
+    <h2>5. Limits</h2>
+    <p>The site does not cover state spent convictions schemes in Australia, local police fees in Canada, the Irish police certificate, or New Zealand Police vetting, whose pages we could not read. It gives no legal advice on a particular record. Errors: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Every source</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} target="_blank" rel="nofollow noopener noreferrer">{s.label.en}</a>{s.published ? `, published ${d(s.published)}` : ''}</li>)}</ul>
+  </div>
+</PageLayout>

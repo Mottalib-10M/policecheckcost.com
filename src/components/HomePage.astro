@@ -1,0 +1,38 @@
+---
+/** Page pilier (RECETTE §5) : la question d'abord (l'outil au premier écran, dans le bandeau), puis le bloc citable et le texte. Texte : src/content/accueil.ts. */
+import PageLayout from '../layouts/PageLayout.astro';
+import MiniSim from './calc/MiniSim';
+import Clamp from './Clamp.astro';
+import Hero from './Hero.astro';
+import { HOME } from '../content/accueil';
+import { route, type Locale } from '../i18n/routes';
+import { helpers } from '../lib/helpers';
+import { P } from '../lib/engine/params';
+import { expliquer, expliquerTexte } from '../lib/mots-simples';
+import type { SourceKey } from '../lib/engine/params';
+import { AUTHOR_NAME } from '../data/site-config';
+import { faqSchema, organizationSchema, websiteSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const x = HOME[lang];
+const H = helpers(lang);
+const path = route('home', lang);
+const faqs = x.faqs(H);
+const keys: SourceKey[] = ['afpNpc', 'vicFees', 'waFees', 'tasNpc', 'crimesAct', 'rcmpFees', 'rcmpVsc', 'pbcEligible', 'gardaVetting', 'nvbAct', 'ieSpentAct', 'nzOwn', 'nzCleanSlate'];
+const sources = keys.map((k) => ({ name: P.sources[k].label.en, url: P.sources[k].url, published: (P.sources[k] as { published?: string }).published, retrieved: P.retrieved_at }));
+const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources}>
+  <Hero h1={x.h1} intro={x.intro(H)} slot="hero">
+    <div id="outil" data-outil class="scroll-mt-24"><MiniSim client:load kind="which-check" lang={lang} href={route('national-police-check', lang)} idPrefix="home" /></div>
+  </Hero>
+  <p class="mb-3 text-base text-navy-900">Or go straight to: <Fragment set:html={[['national-police-check', 'Australia'], ['criminal-record-check', 'Canada'], ['garda-vetting', 'Ireland'], ['police-vetting', 'New Zealand'], ['international-police-check', 'a certificate for a visa']].map(([id, t]) => H.a(id, t)).join(' · ')} /></p>
+  <p class="mb-3 rounded-lg border-l-4 border-accent-500 bg-navy-50 p-3 text-base text-navy-900"><strong>Applying for work with children?</strong> The check is different: a vulnerable sector check in Canada, Garda vetting in Ireland, and only the organisation can request either.</p>
+  <p class="mb-2 text-sm text-navy-700">Official pages checked on {H.date(P.retrieved_at)}.</p>
+  <Clamp text={expliquerTexte(x.resume(H))} lang={lang} id="clamp-home" sentences={1} class="mb-3" />
+  <p class="mb-8 text-sm text-navy-700">Site published by <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a> (the company that runs this site), an independent publisher with no link to any police service or screening company.</p>
+  <details data-fond class="group mb-8">
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg border border-accent-300 bg-accent-50 px-4 py-3 text-base font-semibold text-navy-900 [&::-webkit-details-marker]:hidden"><span>Read the rules country by country (legal words explained in plain English)</span><span aria-hidden="true" class="shrink-0 transition-transform group-open:rotate-180">▾</span></summary>
+    <div class="prose prose-slate mt-4 max-w-none"><Fragment set:html={expliquer(x.body(H))} /></div>
+  </details>
+</PageLayout>

@@ -1,0 +1,12 @@
+# Irish Statute Book, édité par l'Office of the Attorney General : texte officiel des S.I. (barème du Probate Office)
+irishstatutebook.ie
+# Law Reform Commission (Irlande) : versions consolidées officielles des lois (Succession Act 1965)
+lawreform.ie
+# Courts Service of Ireland : délais et marche à suivre du Probate Office
+courts.ie
+# Decision Support Service (Mental Health Commission, Irlande) : registre et frais des EPA
+decisionsupportservice.ie
+# BC Laws, King's Printer de Colombie-Britannique : lois consolidées officielles
+bclaws.gov.bc.ca
+# Alberta King's Printer et gouvernement de l'Alberta : lois et barème des frais de tribunal
+alberta.ca

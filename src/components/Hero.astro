@@ -1,0 +1,17 @@
+---
+/**
+ * Bandeau héros (charte §10.5) : pleine largeur dans la couleur forte (bleu marine du drapeau britannique, pays
+ * principal du site), H1 et chapeau en blanc, mention « site indépendant » (§12.1 point 4), puis l'outil posé dans
+ * une carte blanche à bord supérieur épais rouge. Le texte de lecture reste noir sur blanc, sous le bandeau.
+ */
+interface Props { h1: string; intro?: string; carte?: boolean }
+const { h1, intro, carte = true } = Astro.props;
+---
+<section class="hero-band" data-hero>
+  <div class="mx-auto max-w-6xl px-4 pb-6 pt-5 sm:pb-8">
+    <h1 class="font-serif text-[1.7rem] font-bold leading-tight text-white sm:text-3xl md:text-4xl">{h1}</h1>
+    {intro && <p class="mt-2 text-base text-white sm:text-lg" set:html={intro} />}
+    <p class="mt-2 text-sm text-white" data-independant>Independent site, not a court or government service: every application is made only through the official service named on the page.</p>
+    {Astro.slots.has('default') && (carte ? <div class="hero-carte mt-4"><slot /></div> : <div class="mt-4"><slot /></div>)}
+  </div>
+</section>

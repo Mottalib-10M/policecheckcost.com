@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Write to the publisher of Police Check Cost: report a fee that has changed, a rule summed up wrongly, a question on the method, or ask to embed the police check tool." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We are not a police service or a law firm: we cannot run a check, speed one up or advise on a particular record.</p>
+    <h2>Reporting an error</h2>
+    <p>Send the link to the official page or statute that shows a different figure, and the page of ours where you saw it. Please send no details of your own record: we do not need them. What happens next is set out in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>Who can help with your own record</h2>
+    <p>The police service or ministry named on each page answers questions about an application in progress. For advice on a conviction, see a lawyer admitted in that country.</p>
+    <h2>Embedding the calculator</h2>
+    <p>Volunteer organisations, employers and local media can embed the tool for free: see <a href={route('widget', lang)}>Embed the calculator</a>.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} is responsible for the content of {SITE_NAMES[lang]}; full details are in the <a href={route('terms', lang)}>legal notice</a>. Updated: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,58 @@
+---
+/**
+ * Rendu d'une page démarche × juridiction définie dans `src/content/pages/`. Ordre (RECETTE §5, §9.3, §21) :
+ * bandeau (H1, réponse directe, mention « site indépendant ») puis l'outil de la page au premier écran ;
+ * ensuite le bloc citable replié, le corps, la FAQ, les pages associées, les sources et l'encart auteur
+ * (PageLayout). FAQ affichée et balisée depuis la même liste (§7).
+ */
+import PageLayout from '../layouts/PageLayout.astro';
+import MiniSim from './calc/MiniSim';
+import Clamp from './Clamp.astro';
+import Hero from './Hero.astro';
+import { route, ROUTES, type Locale } from '../i18n/routes';
+import { label } from '../i18n/nav';
+import { t } from '../i18n/ui';
+import { pageById } from '../lib/guides';
+import { helpers } from '../lib/helpers';
+import { P } from '../lib/engine/params';
+import { expliquer, expliquerTexte } from '../lib/mots-simples';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+import { AUTHOR_NAME } from '../data/site-config';
+import type { PageDef } from '../lib/guide-types';
+interface Props { page: PageDef; lang: Locale }
+const { page, lang } = Astro.props;
+const x = page[lang];
+const ui = t(lang);
+const path = route(page.id, lang);
+const H = helpers(lang);
+const resume = x.resume(H);
+const parts = x.body(H).split(/<!--mini:([A-Za-z0-9_-]+)-->/);
+const faqs = x.faqs(H);
+const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), webApplicationSchema({ name: x.h1, description: x.description, path, lang })];
+if (faqs.length) jsonLd.push(faqSchema(faqs, lang));
+const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)?.[lang].card ?? '' }));
+const sources = page.sources.map((k) => ({ name: P.sources[k].label.en, url: P.sources[k].url, published: (P.sources[k] as { published?: string }).published, retrieved: (P.sources[k] as { retrieved?: string }).retrieved ?? P.retrieved_at }));
+const cible = page.toolHref ?? 'home';
+const toolHref = ROUTES.some((r) => r.id === cible) && cible !== page.id ? route(cible, lang) : undefined;
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]} dateEnHaut={!!page.lienOutil}>
+  <Hero h1={x.h1} intro={expliquer(typeof x.intro === 'function' ? x.intro(H) : x.intro)} slot="hero">
+    <div id="outil" data-outil class="scroll-mt-24">
+      {page.lienOutil
+        ? <p data-resultat class="not-prose rounded-xl border border-accent-200 bg-white p-4 shadow-sm"><a data-lien-outil href={`${route(page.lienOutil.cible, lang)}?${page.lienOutil.q}`} class="text-lg font-semibold text-accent-700 underline underline-offset-2 hover:text-accent-800">{page.lienOutil.texte} →</a></p>
+        : <MiniSim client:load kind={page.tool} lang={lang} href={toolHref} idPrefix={`p-${page.id}`} defaults={page.defaults} locked={page.locked ?? (page.defaults?.jur ? ['jur'] : undefined)} />}
+    </div>
+  </Hero>
+  <article>
+    <Clamp text={expliquerTexte(resume)} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-3" />
+    <p class="mb-8 text-sm text-navy-700">Site published by <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a> (the company that runs this site), an independent publisher with no link to any police service or screening company. · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={route('method', lang)} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
+    {page.etapes && <ol data-etapes class="mb-6 list-decimal space-y-1 rounded-lg border-l-4 border-accent-500 bg-navy-50 py-3 pl-9 pr-3 text-base text-navy-900">{page.etapes.map((e) => <li>{e}</li>)}</ol>}
+    {/* Trame 2026-11-25 : le texte de fond sous le résultat, replié ; les mots de la loi expliqués à leur première apparition. */}
+    <details data-fond class="group mb-8">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg border border-accent-300 bg-accent-50 px-4 py-3 text-base font-semibold text-navy-900 [&::-webkit-details-marker]:hidden"><span>What to do, step by step, and the rules (legal words explained)</span><span aria-hidden="true" class="shrink-0 transition-transform group-open:rotate-180">▾</span></summary>
+    <div class="prose prose-slate mt-4 max-w-none">
+      {parts.map((p, i) => i % 2 === 0 ? <Fragment set:html={expliquer(p)} /> : <div class="mini-bloc not-prose my-6" data-simulateur-secondaire><MiniSim client:visible kind={p} lang={lang} href={toolHref} idPrefix={`s-${page.id}-${i}`} /></div>)}
+    </div>
+    </details>
+  </article>
+</PageLayout>

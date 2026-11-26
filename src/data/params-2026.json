@@ -1,0 +1,282 @@
+{
+ "year": 2026,
+ "retrieved_at": "2026-11-26",
+ "valid_from": "2026-01-01",
+ "valid_to": "2027-12-31",
+ "exemple": {
+  "description": {
+   "en": "Example: one conviction 8 years ago, a fine, no prison, for a paid job"
+  },
+  "valeurs": {
+   "years": 8
+  }
+ },
+ "sources": {
+  "rcmpFees": {
+   "url": "https://www.rcmp.ca/en/criminal-records/criminal-record-checks/processing-times-and-fees",
+   "label": {
+    "en": "RCMP, Processing times and fees (certified criminal record checks)"
+   },
+   "published": "2025-05-21"
+  },
+  "rcmpChecks": {
+   "url": "https://www.rcmp.ca/en/criminal-records/criminal-record-checks",
+   "label": {
+    "en": "RCMP, Criminal record checks"
+   },
+   "published": "2025-10-03"
+  },
+  "rcmpTypes": {
+   "url": "https://www.rcmp.ca/en/criminal-records/criminal-record-checks/types-certified-criminal-record-checks",
+   "label": {
+    "en": "RCMP, Types of certified criminal record checks"
+   },
+   "published": "2026-01-14"
+  },
+  "rcmpVsc": {
+   "url": "https://www.rcmp.ca/en/criminal-records/criminal-record-checks/vulnerable-sector-checks",
+   "label": {
+    "en": "RCMP, Vulnerable sector checks"
+   },
+   "published": "2026-01-14"
+  },
+  "pbcEligible": {
+   "url": "https://www.canada.ca/en/parole-board/services/record-suspensions/who-is-eligible-for-a-record-suspension.html",
+   "label": {
+    "en": "Parole Board of Canada, Who is eligible for a record suspension"
+   },
+   "published": "2022-06-08"
+  },
+  "pbcApply": {
+   "url": "https://www.canada.ca/en/parole-board/services/record-suspensions/applying-for-a-record-suspension.html",
+   "label": {
+    "en": "Parole Board of Canada, Applying for a record suspension"
+   },
+   "published": "2026-11-16"
+  },
+  "cra": {
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/C-47/page-1.html",
+   "label": {
+    "en": "Justice Laws, Criminal Records Act (R.S.C. 1985, c. C-47), s. 4"
+   },
+   "published": "2026-11-12"
+  },
+  "gardaVetting": {
+   "url": "https://vetting.garda.ie/",
+   "label": {
+    "en": "Garda National Vetting Bureau, e-vetting"
+   }
+  },
+  "gardaFaq": {
+   "url": "https://vetting.garda.ie/Help/FAQ",
+   "label": {
+    "en": "Garda National Vetting Bureau, Frequently asked questions"
+   }
+  },
+  "nvbAct": {
+   "url": "https://revisedacts.lawreform.ie/eli/2012/act/47/revised/en/html",
+   "label": {
+    "en": "Law Reform Commission, National Vetting Bureau (Children and Vulnerable Persons) Act 2012, revised (s. 14A, Schedule 3)"
+   },
+   "published": "2026-06-23"
+  },
+  "ieSpentAct": {
+   "url": "https://revisedacts.lawreform.ie/eli/2016/act/4/revised/en/html",
+   "label": {
+    "en": "Law Reform Commission, Criminal Justice (Spent Convictions and Certain Disclosures) Act 2016, revised (s. 5)"
+   },
+   "published": "2025-04-02"
+  },
+  "nzRecords": {
+   "url": "https://www.justice.govt.nz/criminal-records/",
+   "label": {
+    "en": "Ministry of Justice (NZ), Criminal records"
+   }
+  },
+  "nzOwn": {
+   "url": "https://www.justice.govt.nz/criminal-records/get-your-own/",
+   "label": {
+    "en": "Ministry of Justice (NZ), Get your own criminal record"
+   },
+   "published": "2025-12-18"
+  },
+  "nzCleanSlate": {
+   "url": "https://www.justice.govt.nz/criminal-records/clean-slate/",
+   "label": {
+    "en": "Ministry of Justice (NZ), Clean Slate scheme"
+   },
+   "published": "2026-09-09"
+  },
+  "afpNpc": {
+   "url": "https://www.afp.gov.au/our-services/national-police-checks",
+   "label": {
+    "en": "Australian Federal Police, National police checks"
+   }
+  },
+  "vicFees": {
+   "url": "https://www.police.vic.gov.au/national-police-check-fees-charges",
+   "label": {
+    "en": "Victoria Police, National police check fees and charges"
+   },
+   "published": "2026-06-30"
+  },
+  "vicApply": {
+   "url": "https://www.police.vic.gov.au/apply-national-police-check",
+   "label": {
+    "en": "Victoria Police, Apply for a national police check"
+   },
+   "published": "2026-11-19"
+  },
+  "waFees": {
+   "url": "https://www.wa.gov.au/organisation/western-australia-police-force/wa-police-force-information-access-fees",
+   "label": {
+    "en": "WA Police Force, Information access fees (Police (Fees) Regulations 1981)"
+   },
+   "published": "2026-07-01"
+  },
+  "waApply": {
+   "url": "https://wa.gov.au/service/justice/criminal-law/apply-national-police-certificate",
+   "label": {
+    "en": "WA Government, Apply for a National Police Certificate"
+   },
+   "published": "2026-05-08"
+  },
+  "tasNpc": {
+   "url": "https://www.police.tas.gov.au/services-online/national-police-record-check/",
+   "label": {
+    "en": "Tasmania Police, National police record check"
+   }
+  },
+  "crimesAct": {
+   "url": "https://www.legislation.gov.au/C1914A00012/latest/text",
+   "label": {
+    "en": "Federal Register of Legislation, Crimes Act 1914, Part VIIC (ss 85ZL, 85ZM, 85ZV, 85ZZH), compilation No. 167"
+   },
+   "published": "2026-08-27"
+  }
+ },
+ "au": {
+  "providers": {
+   "afp": {
+    "name": "Australian Federal Police (any state, and the ACT)",
+    "short": "AFP",
+    "fee": 57,
+    "vol": null,
+    "fingerprints": 114,
+    "days": [
+     2,
+     2
+    ],
+    "fpDays": [
+     15,
+     30
+    ],
+    "from": "",
+    "src": "afpNpc"
+   },
+   "vic": {
+    "name": "Victoria Police",
+    "short": "Victoria Police",
+    "fee": 91.5,
+    "vol": 31.1,
+    "days": [
+     10,
+     null
+    ],
+    "fpDays": [
+     20,
+     null
+    ],
+    "from": "2026-07-01",
+    "src": "vicFees",
+    "livescan": 245.2
+   },
+   "wa": {
+    "name": "WA Police Force",
+    "short": "WA Police",
+    "fee": 66,
+    "vol": 17.6,
+    "days": [
+     0,
+     10
+    ],
+    "from": "2026-07-01",
+    "src": "waFees"
+   },
+   "tas": {
+    "name": "Tasmania Police (through Service Tasmania)",
+    "short": "Tasmania Police",
+    "fee": 70,
+    "vol": 7,
+    "days": [
+     5,
+     10
+    ],
+    "from": "",
+    "src": "tasNpc"
+   }
+  },
+  "spent": {
+   "adultYears": 10,
+   "minorYears": 5,
+   "maxPrisonMonths": 30,
+   "src": "crimesAct"
+  }
+ },
+ "ca": {
+  "rcmp": {
+   "fee": 25,
+   "freePurposes": [
+    "volunteer",
+    "immigration",
+    "citizenship"
+   ],
+   "noMatchDays": 3,
+   "manualDays": 120,
+   "src": "rcmpFees"
+  },
+  "suspension": {
+   "fee": 50,
+   "waits": {
+    "pre2010": {
+     "summary": 3,
+     "indictable": 5
+    },
+    "midRange": [
+     3,
+     10
+    ],
+    "post2012": {
+     "summary": 5,
+     "indictable": 10
+    }
+   },
+   "src": "pbcEligible"
+  }
+ },
+ "ie": {
+  "vetting": {
+   "years": 7,
+   "adultAge": 18,
+   "src": "nvbAct"
+  },
+  "spent": {
+   "years": 7,
+   "adultAge": 18,
+   "maxPrisonMonths": 12,
+   "src": "ieSpentAct"
+  }
+ },
+ "nz": {
+  "moj": {
+   "fee": 0,
+   "workingDays": 20,
+   "oneWeekShare": 0.9,
+   "src": "nzOwn"
+  },
+  "cleanSlate": {
+   "years": 7,
+   "src": "nzCleanSlate"
+  }
+ }
+}

@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where the police check fees, waiting times and disclosure rules published here come from, who answers for them, how often each source is reread, and what we do after an error." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial policy and corrections</h1>
+    <p>Someone who budgets with last year’s fee, or believes an old conviction is hidden when it is not, pays for an out-of-date page. Here is how we keep ours right.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every fee, waiting time and rule on this site. A figure that does not match its source can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Only primary sources</h2>
+    <ul>
+      <li><strong>Fees</strong> come from the fee page of the police service or ministry itself; a fee we could not read there is left out, never copied from a third party.</li>
+      <li><strong>Disclosure rules</strong> (spent convictions, the section 14A filter, Clean Slate, record suspensions) come from the statute in its consolidated version, with the section number.</li>
+      <li><strong>Waiting times</strong> come only from what the service publishes; when it publishes nothing, the site says so instead of guessing.</li>
+    </ul>
+    <p>No figure comes from a screening company, a law firm’s blog or a forum.</p>
+    <h2>Dated fees</h2><p>Every fee carries the date it took effect when the service gives one, and the date we read it. When a service already publishes next year’s fee, the tools show both.</p>
+    <h2>Checks before publication</h2><p>The rules are covered by automated tests built from the conditions of each statute, one test per condition; an update that breaks one is not published.</p>
+    <h2>Update schedule</h2><p>Fee pages are reread every quarter and each 1 July, when several Australian police services change their fees.</p>
+    <h2>Handling errors</h2>
+    <ol><li>Check against the official page or statute.</li><li>Fix the parameter file and add a test.</li><li>Change the date on the pages concerned.</li></ol>
+    <h2>Independence</h2><p>No screening company, law firm or police service pays for this site or for a link on it.</p>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>
