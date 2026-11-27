@@ -10,7 +10,7 @@ export default defineGuide({
     title: 'Police check online 2026: cheapest public provider',
     description: 'Police check online in Australia: every public provider we could verify ranked by fee for a job or volunteer work, with the published wait for each in 2026-27.',
     h1: 'Police check online: which public provider is cheapest for you',
-    intro: (h) => `Police check online: tell us if it is for volunteer work, and the public providers are ranked by price, from ${afpFee(h)} for a job.`,
+    intro: (h) => `Say whether your police check is for a paid job or volunteering: the public providers are ranked by price, from ${afpFee(h)} for a job.`,
     resume: (h) => {
       const r = h.M.auRank(false), rv = h.M.auRank(true);
       return `The AFP, Victoria Police and WA Police take national police check applications online; Tasmania Police applications are lodged at a Service Tasmania centre. Their prices differ more than most applicants expect. For a paid job the cheapest public option we verified is ${A(h, r[0].id).name} at ${h.mc(r[0].fee, 'AUD')}, and the dearest is ${A(h, r[r.length - 1].id).name} at ${h.mc(r[r.length - 1].fee, 'AUD')}. For unpaid volunteer work the order flips: ${A(h, rv[0].id).name} charges ${h.mc(rv[0].fee, 'AUD')}, because Tasmania, Victoria and WA keep a reduced volunteer rate while the AFP charges ${afpFee(h)} for every purpose. Speed differs too: WA can issue a certificate within minutes online when nothing needs checking, the AFP says ${days(h, 'afp')}, and Victoria asks you to allow ${days(h, 'vic')}. A reduced volunteer fee needs an organisation registered with that police service. Private websites also sell checks online; their prices are not on this page.`;

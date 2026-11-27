@@ -20,16 +20,19 @@ export default (): MiniSpec => ({
     { id: 'minor', label: 'Road traffic (not dangerous driving) or minor public order offence?', def: 0, options: yesNo() },
     { id: 'more', label: 'Any other conviction?', def: 0, options: yesNo() },
     { id: 'excl', label: 'A sexual offence, or an offence only the Central Criminal Court can try?', def: 0, options: yesNo(), avance: true },
-    { id: 'adult', label: 'Aged 18 or over at the offence?', def: 1, options: yesNo(), avance: true },
-    { id: 'done', label: 'Sentence fully served or fine paid?', def: 1, options: yesNo(), avance: true },
+    { id: 'adult', label: 'Aged 18 or over at the offence?', def: 1, options: yesNo(), avance: true, decisif: true },
+    { id: 'done', label: 'Sentence fully served or fine paid?', def: 1, options: yesNo(), avance: true, decisif: true },
   ],
   exemple: (v) => `Example: one District Court conviction ${plural(v.years, 'year')} ago, a fine`,
+  // Spent Convictions Act 2016, s. 5 (déclaration à l'employeur) ; Garda vetting : filtre distinct (s. 14A NVB Act), d'où la même
+  // étape pour les deux réponses.
+  ensuite: { texte: 'Work with children or vulnerable adults? Garda vetting uses its own filter: check it too.', lien: ['Will it appear on my vetting? →', '/en/garda-vetting/'] },
+  memeEnsuite: 'Spent or not, the next check is the same: Garda vetting follows its own filter, separate from this Act.',
   run: (v) => {
     const r = ieSpent({ adult: v.adult === 1, years: v.years, districtCourt: v.dc === 1, prisonMonths: v.prison, excluded: v.excl === 1, complied: v.done === 1, otherConvictions: v.more === 1, minorOffence: v.minor === 1 });
     const rows: Array<[string, string]> = r.reasons.map((k) => ['Why not', WHY[k]] as [string, string]);
     if (r.reasons.length === 1 && r.reasons[0] === 'time') rows.push(['Spent in', plural(r.left, 'year')]);
-    rows.push(['Rule', `${plural(P.ie.spent.years, 'year')} after the conviction, adults only`]);
-    return { head: ['Your conviction', r.spent ? 'Spent' : 'Not spent'], rows, verdict: true,
+    return { head: ['Rule', `${plural(P.ie.spent.years, 'year')} after the conviction, adults only`], reponse: r.spent ? 'Spent' : 'Not spent', rows, verdict: true,
       alert: v.excl === 1 && v.dc === 1 ? 'The Act excludes sexual offences only for sentences from courts other than the District Court. Get legal advice before relying on this result.' : undefined,
       note: 'A spent conviction need not be declared to most employers, but Garda vetting for relevant work follows its own filter.',
       sources: src('ieSpentAct') };

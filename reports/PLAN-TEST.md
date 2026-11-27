@@ -10,49 +10,49 @@ section « Relecture »). Jamais vu dans un navigateur : les contrôles navigate
 - `--site=policecheckcost.com`
 - Version à tester : `git rev-parse --short HEAD` au moment des captures (à écrire dans `version.txt`).
 
-## Commande (sous le verrou, contrôles navigateur puis captures, un seul passage)
+## Commande (tour 02, 2026-11-27, factory D + D3 + D4 portée ; sous le verrou, un seul passage)
 ```
-bash ~/Documents/GitHub/_trame/test-naif/check-puis-captures.sh \
-  ~/Documents/GitHub/a-publier/Mottalib-10M/policecheckcost.com 6524 \
-  ~/Documents/GitHub/a-publier/Mottalib-10M/policecheckcost.com/reports/test-naif-2026-11-26/captures \
+bash ~/Documents/GitHub/_trame/test-naif/check-puis-captures.sh --sans-statique \
+  ~/Documents/GitHub/a-publier/Mottalib-10M/policecheckcost.com auto \
+  ~/Documents/GitHub/a-publier/Mottalib-10M/policecheckcost.com/reports/test-naif-2026-11-27-tour02/captures \
   --langue=en-AU --site=policecheckcost.com \
   / /en/national-police-check/ /en/police-check-online/ /en/criminal-record-check/ /en/garda-vetting/ /en/police-vetting/ /en/international-police-check/ \
-  --neuf '/en/national-police-check/|cliquer=#outil [data-boutons] button:has-text("Victoria Police")|choisir=#p-national-police-check-au-fee-vol=1' \
-  --neuf '/en/|cliquer=#outil [data-boutons] button:has-text("Canada")|cliquer=#outil [data-boutons] button:has-text("A visa or moving abroad")' \
+  --neuf '/en/national-police-check/|cliquer=#outil [data-boutons] button:has-text("Unpaid volunteer work")|cliquer=#outil [data-boutons] button:has-text("Victoria Police")' \
+  --neuf '/en/|cliquer=#outil [data-boutons] button:has-text("Canada")|cliquer=#outil [data-boutons] button:has-text("A visa, travel or work abroad")' \
          '/en/canadian-criminal-record-check/|cliquer=#outil [data-boutons] button:has-text("A visa, travel or work abroad")' \
   --neuf '/en/garda-vetting/|cliquer=#outil [data-boutons] button:has-text("Minor public order")|taper=#p-garda-vetting-ie-vetting-years=9'
 ```
 
-## Gestes de capture
-- Les choix décisifs (pays, motif, service de police, type d'infraction, date de la première infraction) sont des boutons :
-  `[data-boutons] button`, visés par leur texte (`button:has-text("…")`), dans le cadre de l'outil de tête `#outil`.
-- Les oui / non sont des listes : `choisir=#<id>=0` (No) ou `=1` (Yes). Identifiants : `p-<slug>-<outil>-<champ>` pour l'outil
-  de tête, `s-<slug>-1-<outil>-<champ>` pour le mini-outil du corps de page (ex. `#s-garda-vetting-1-ie-spent-years`).
-- Les nombres se tapent : `taper=#p-garda-vetting-ie-vetting-years=9`, `taper=#p-apply-for-police-check-au-wait-gone=12`.
-- Tant que rien n'est choisi, l'outil affiche « Choose to see your result. » : c'est voulu (pas de pays imposé).
-- Les outils à verdict (oui / non) affichent « Enter your own details to see the answer. » tant que les valeurs sont celles
-  de l'exemple : il faut taper ou choisir une valeur pour voir le verdict.
+## Gestes de capture (factory du 27/11)
+- Tous les choix de 5 options au plus sont des boutons `[data-boutons] button` (`[data-choix=<valeur>]`), visés par leur
+  texte dans le cadre de l'outil de tête `#outil` ; les Oui / Non aussi : aucun n'est enfoncé tant que le lecteur n'a pas
+  choisi, « Example: No » est écrit dessous.
+- Australie : la première question est « Is the check for a paid job or for volunteering? » (boutons « A paid job » /
+  « Unpaid volunteer work », sans valeur d'avance, retenue d'une page à l'autre) ; puis le service de police.
+- Les nombres se tapent : `taper=#p-garda-vetting-ie-vetting-years=9`.
+- Un même motif « A visa, travel or work abroad » sur l'accueil et les deux outils canadiens.
 
 ## Un cas complet par persona
 
 ### 1. Cœur de cible, 45 ans — Melbourne (Victoria, Australie)
 Salariée de bureau, à l'aise avec son téléphone, ne connaît rien au sujet. Le club de football de son fils lui demande un
 « police check » pour encadrer bénévolement les enfants le samedi. Sa question : combien, et en combien de temps ?
-- Page : `/en/national-police-check/` — après `--neuf` : bouton **Victoria Police**, puis « Is it for unpaid volunteer work? » = **Yes**.
-- Résultat attendu : **Victoria Police fee A$31.10** ; « Rate applied : volunteer rate » ; « Usual wait : at least 10 business
-  days » ; « To get this rate : you need the Community Volunteer Fee number that Victoria Police gave the organisation or
-  school » ; « Fee page last updated : 30 June 2026 » ; lien « Official page: Victoria Police → » ; puis « Compare every public provider → ».
+- Page : `/en/national-police-check/` — après `--neuf` : bouton **Unpaid volunteer work**, puis bouton **Victoria Police**.
+- Résultat attendu : **Victoria Police fee A$31.10** ; « To get this rate : you need the Community Volunteer Fee number… » ;
+  « Usual wait : at least 10 business days » ; « Next step : Get the volunteer details from the organisation first, then
+  apply. Official page: Victoria Police → » ; « Details » replié (tarif appliqué, date de la page des frais).
 - À dire au testeur : les captures de ce cas sont celles qui suivent le premier « téléphone neuf ».
 
 ### 2. Pressé, 24 ans — Toronto (Canada)
 Très à l'aise avec les apps, ferme l'onglet s'il ne comprend pas en quelques secondes. Il part un an à l'étranger avec un
 visa de travail ; le consulat demande un « police certificate ». Sa question : lequel, et combien ?
-- Page 1 : `/en/` — après `--neuf` : boutons **Canada** puis **A visa or moving abroad**.
-  Résultat attendu : « The check you need : **RCMP certified check (fingerprints)** » ; « Who does it : a police service or an
-  RCMP-accredited fingerprinting company » ; « Official cost : CA$25 RCMP fee + fingerprinting fee » ; « Usual wait : 3 business
-  days without a match, up to 120 otherwise ».
+- Page 1 : `/en/` — après `--neuf` : boutons **Canada** puis **A visa, travel or work abroad**.
+  Résultat attendu : en gros **RCMP certified check (fingerprints)** ; « Official cost : CA$25 RCMP fee + the fee of whoever
+  takes your prints (each sets its own; not published by the RCMP) » ; « Usual wait : 3 business days or less if your prints
+  match no record; up to 120 if the RCMP must check your file by hand » ; « Next step : Book your fingerprints… Apply early. ».
 - Page 2 (même téléphone) : `/en/canadian-criminal-record-check/` — bouton **A visa, travel or work abroad**.
-  Résultat attendu : « RCMP federal fee **CA$25** » ; « It will show : convictions only » ; « Plus : the fingerprinting fee… ».
+  Résultat attendu : « RCMP federal fee **CA$25** » ; « Plus : the fee of whoever takes your prints… » ; « It will show :
+  convictions only » ; « Usual wait » ; « Next step : Book your fingerprints… → Where to get fingerprinted (RCMP) ».
 
 ### 3. Senior méfiant, 61 ans — Cork (Irlande), lit l'anglais couramment
 Téléphone pour WhatsApp et la météo, lit lentement, se méfie des sites qui demandent un e-mail, ne comprend pas les sigles.
@@ -61,8 +61,9 @@ Garda vetting pour aider au groupe de jeunes. Sa question : cette vieille condam
 - Page : `/en/garda-vetting/` — après `--neuf` : bouton **Minor public order (drunk in public, threatening behaviour)**, puis
   « Years since the conviction » = **9** (les autres réponses restent : District Court Yes, 18 ou plus Yes, peine exécutée Yes,
   autre condamnation No).
-- Résultat attendu : « On your vetting disclosure : **Will not appear** » ; « Still disclosed : pending prosecutions, and any
-  “specified information” the Bureau holds » ; note « You do not have to tell the employer about a conviction the filter covers ».
+- Résultat attendu : en gros **Will not appear** ; « Why : one District Court conviction… the law filters it out » ; « Still
+  shown : any court case still pending… (and “specified information”, explained in Details…) » ; étape suivante (formulaire
+  d'invitation, copie de la divulgation) ; note « …the employer or organisation… ».
 - À vérifier sur ses captures : aucun champ ne demande nom, e-mail ou téléphone ; la mention « Independent site, not a police
   or government service » est visible au premier écran.
 

@@ -10,6 +10,8 @@ export default (): MiniSpec => ({
     { id: 'vol', label: 'Is it for unpaid volunteer work?', def: 0, options: yesNo() },
   ],
   exemple: 'Example: a check for a paid job, no fingerprints asked',
+  // rcmpVsc : « The hiring organization must make the request… The person being checked provides consent » ; « contact your local police service ».
+  ensuite: { texte: 'Once the organisation has asked for the check, go to your local police service (in British Columbia, the Criminal Records Review Program) and ask its fee.' },
   run: (v) => {
     if (v.fp !== 1) return { head: ['Extra federal cost', 'None'], rows: [['You pay', 'only your local police service’s fee'], ['Wait', 'set by your local police service (no national figure)']],
       note: 'The hiring organisation must request the check; you give consent.', sources: src('rcmpVsc') };
