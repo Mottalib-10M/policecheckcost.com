@@ -125,3 +125,15 @@ Plan de test : `reports/PLAN-TEST.md`.
 journal `reports/policecheckcost.com-check-statique-2026-11-26.log`). Sources dans les paramètres : 24 (3 ajoutées : `waVolunteer`,
 `nzPoliceClear`, `nzPoliceVetting`). Aucun navigateur lancé, aucune capture, rien de déployé ; commit local seulement.
 Outils de relecture laissés dans `reports/` : `fetch.sh` (page officielle → texte brut), `lire.py` (texte visible d'une page de `dist/`), `rep.py`.
+
+## Phase de test (reprise du 2026-11-27) — VALIDÉ
+- Correctif C déjà porté (de7fe4b) ; menu raccourci (bffb6e1) jamais vérifié : 1er passage → menu OK, mais `check-contraste` en échec
+  (pastille « Cost » du logo, blanc sur #C96A0A = 3,78:1, 18 pages). Corrigé : `bg-flag-red-dark` (81bfe5e). Build, vitest 109/109, tsc verts.
+- 2e passage `check-puis-captures.sh` : rc 0, 107 images, erreurs JS 0 (`logs/passage-tour01-reprise2.log`). Écrans des 3 cas relus : valeurs tapées et résultats attendus visibles.
+- Tour 01 (`reports/test-naif-2026-11-26-tour01/`, version 81bfe5e), 3 testeurs opus lancés un par un :
+  T1 Melbourne 7/6/8 · T2 Toronto 8/8/7 · T3 Cork 7/8/8 → moyennes Clarté 7,3 · Facilité 7,3 · Utilité 7,7. `check-test-naif.py` : 0 défaut.
+- Aucune correction après le tour (consigne de l'éditeur) ; 22 lignes « non retenu pour ce tour » dans `synthese.md`, dont à corriger en priorité :
+  phrase de FAQ cassée (page canadian-criminal-record-check), question bénévole en liste « No » par défaut, motif visa nommé de 3 façons,
+  « Still disclosed… specified information » anxiogène sans explication.
+- Défaut de factory : la pastille d'accent du logo (`BaseLayout.astro`, `bg-flag-red`) n'est pas contrôlée au contraste avant le navigateur ;
+  une couleur d'accent claire choisie à la construction ne casse qu'au `check-contraste`, sous le verrou.
