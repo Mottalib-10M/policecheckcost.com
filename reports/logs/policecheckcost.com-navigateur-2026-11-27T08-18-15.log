@@ -1,0 +1,27 @@
+
+> policecheckcost.com@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs .'
+
+check-layout: 18 pages × 4 largeurs, 0 défaut(s)
+check-url-propre: 18 page(s) du sitemap, 0 défaut(s)
+check-premier-ecran : 0 page(s) fautive(s) sur 16 page(s) à simulateur (18 pages lues)
+  18 page(s), 0 champ(s) mal formaté(s)
+check-contraste: 18 page(s), 18 texte(s) sous le seuil
+  /en/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/about/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/apply-for-police-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/canadian-criminal-record-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/criminal-record-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/garda-vetting/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/how-can-i-get-a-police-clearance/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/international-police-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/method/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/national-police-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/national-police-clearance/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/police-check-online/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/police-information-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/police-vetting/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/rcmp-criminal-record-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/victoria-police-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/vulnerable-sector-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/western-australian-police-clearance/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]

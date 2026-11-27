@@ -1,0 +1,25 @@
+--sans-statique : aucun statique vert relevé sur ce code exact, relancé
+1/3 check:statique → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/policecheckcost.com/reports/logs/policecheckcost.com-statique-2026-11-27T08-11-06.log
+2/3 check:navigateur (sous verrou) → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/policecheckcost.com/reports/logs/policecheckcost.com-navigateur-2026-11-27T08-18-15.log
+  18 page(s), 0 champ(s) mal formaté(s)
+check-contraste: 18 page(s), 18 texte(s) sous le seuil
+  /en/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/about/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/apply-for-police-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/canadian-criminal-record-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/criminal-record-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/garda-vetting/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/how-can-i-get-a-police-clearance/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/international-police-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/method/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/national-police-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/national-police-clearance/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/police-check-online/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/police-information-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/police-vetting/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/rcmp-criminal-record-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/victoria-police-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/vulnerable-sector-check/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+  /en/western-australian-police-clearance/ — span « Cost » : 3.78:1 < 4.5 (rgb(255, 255, 255) sur rgb(201, 106, 10), 15 px) [ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm f]
+check:navigateur en échec : pas de captures
+rc=1

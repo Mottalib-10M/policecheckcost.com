@@ -123,7 +123,7 @@ const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('c
       <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <a href={homeHref} class="shrink-0 whitespace-nowrap flex items-center gap-2 font-bold text-white">
           <img src="/logo.svg" class="h-9 w-9 rounded-md ring-2 ring-white" width="36" height="36" alt="" />
-          <span class="font-serif text-lg tracking-tight text-white">{marque.avant}{marque.accent && <span class="ml-0.5 rounded bg-flag-red px-1.5 py-0.5 font-sans text-sm font-extrabold tracking-wide text-white">{marque.accent}</span>}{marque.apres}</span>
+          <span class="font-serif text-lg tracking-tight text-white">{marque.avant}{marque.accent && <span class="ml-0.5 rounded bg-flag-red-dark px-1.5 py-0.5 font-sans text-sm font-extrabold tracking-wide text-white">{marque.accent}</span>}{marque.apres}</span>
         </a>
         {/* 2026-11-26 : couleur des liens du menu posée UNE fois ici (data-nav-liens), héritée par les rubriques et
              les liens directs : un en-tête de couleur (charte §10.5) change cette classe seule (avant : text-navy-600 en dur
