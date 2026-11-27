@@ -137,3 +137,50 @@ Outils de relecture laissés dans `reports/` : `fetch.sh` (page officielle → t
   « Still disclosed… specified information » anxiogène sans explication.
 - Défaut de factory : la pastille d'accent du logo (`BaseLayout.astro`, `bg-flag-red`) n'est pas contrôlée au contraste avant le navigateur ;
   une couleur d'accent claire choisie à la construction ne casse qu'au `check-contraste`, sous le verrou.
+
+---
+
+# Portage de la factory du 27/11 (correctifs D, D3, D4) — 2026-11-27 (brief `reports/trame-2026-11-27/BRIEF-PORTAGE-D.md`)
+
+## Fait
+- Fusion trois voies (base `banc-D/_trame` 6bc88c2, trame `_trame` d85355f) : copiés tels quels (identiques à la base
+  dans le site) 13 scripts, `MiniSimAutonome`, `mini-etat`, `libelles-trame`, `Exemple.astro`, `exemple-page.ts`, tests
+  25, 26c, 27, 27b, 27c. Fusionnés à la main : `MiniSim.tsx` (gardé du site : champs avant les valeurs fixées, pas de
+  « Back to … », lien `official`, gris navy-700), `NumberField.tsx` (prop `placeholder`, navy-700), `PageLayout.astro`
+  (sources datées du site + prop `hero`), `format.ts` (date : version trame, en-AU jour d'abord), `mini-types.ts`
+  (`official` + `reponse`/`ensuite`), `mini-specs.ts` (registre `minis/` du site + cache `DEJA`). `kit.tsx` fusionné seul.
+  `package.json` : check-charte, check-reste-autre-site, relever-statique en fin de `check:statique`.
+- 15 specs : étape suivante par réponse (textes tirés de `reports/sources-brut/` : vicApply, vicFees, afpNpc, rcmpFees,
+  rcmpChecks, rcmpVsc, pbcApply, gardaFaq, nzCleanSlate, nzOwn), `memeEnsuite` pour ie-spent ; réponse en gros sur les
+  9 outils à verdict ; `decisif` sur 7 champs repliés (ca-suspension sch1/many, ie-spent adult/done, nz-clean-slate
+  spec/s65/hosp) ; lignes allégées (au-fee : condition du tarif bénévole en tête, tarif appliqué et date en Détails ;
+  au-wait : la ligne « que faire » devient l'étape suivante).
+- Reproches du tour 01 traités : bénévole en boutons « A paid job / Unpaid volunteer work » sans valeur d'avance, posé
+  AVANT le service, même clé `remember` sur au-fee et au-compare ; aide AFP / Victoria sous la question (vicApply l. 170-172) ;
+  Canada : frais d'empreintes « fixés par qui prend les empreintes, non publiés par la GRC » (rcmpFees l. 38), aucun chiffre
+  ajouté ; délais « 3 jours ouvrables ou moins si vos empreintes ne correspondent à aucun casier ; jusqu'à 120 si la GRC
+  doit vérifier le dossier à la main » ; un seul libellé « A visa, travel or work abroad » ; phrase de FAQ cassée réparée
+  (canadian-criminal-record-check) ; délai ajouté au résultat de ca-certified ; Irlande : ligne « Why » quand la
+  condamnation est filtrée, « Still shown » = affaire pendante, « specified information » expliquée en Détails (gardaFaq
+  l. 127, 153), « employer or organisation ».
+- Non traités (pas de source lue) : Working with Children Check des États australiens ; name check contre certified check
+  pour un visa (la GRC ne le tranche pas ; le site dit que l'organisme qui demande a le dernier mot).
+- Aucun texte d'exemple chiffré dans les pages (résumés généraux) : pas de `<Exemple>` à poser.
+- check-motcle (nouveau) : 7 chapeaux « Terme : … » réécrits en phrase.
+- Contrôles : build OK, tsc 0, vitest 157/157, `check:statique` rc 0. Commit 12ba6a6.
+
+## Navigateur et tour 02 — VALIDÉ (7,7 / 7,7 / 7,7 ; tour 01 : 7,3 / 7,3 / 7,7)
+- `check-puis-captures.sh` (verrou, port auto, `--site`, `--langue=en-AU`, 3 cas `--neuf`) : rc 0, check:navigateur vert,
+  108 images, erreurs JS 0, lots de 40 images (`logs/passage-tour02.log`).
+- Vu à l'écran : Victoria bénévole → A$31.10, condition CVF en 1re ligne, « Next step » + page officielle, Détails replié ;
+  boutons « A paid job / Unpaid volunteer work » sans valeur d'avance ; Canada visa → réponse en gros, frais d'empreintes
+  « not published by the RCMP », délais en clair ; Garda → « Will not appear » en gros, « Why », « Still shown »,
+  Oui / Non en boutons non enfoncés avec « Example: Yes ».
+- Testeurs opus un par un : T1 8/8/7, T2 8/8/7, T3 7/7/9. `check-test-naif.py` : 0 défaut. Aucune correction après le tour.
+- D6 (libellé du repli « Affiner le calcul : N autres données ») : NON porté (captures déjà dans la file du verrou).
+- Test `trame-2026-11-27d` (argent d'abord), arrivé après les contrôles : essayé puis retiré (aucune correction après le
+  tour). 2 échecs : which-check (NZ) « Usual wait … 90% in under a week » compté comme taux avant l'argent ; test de rendu
+  « 1re ligne en valeur » qui suppose un MiniSim plus récent que celui porté (D6 ou suite). À porter au prochain tour.
+- Défauts de factory : (1) Oui / Non non enfoncés avec « Example: Yes » font douter le senior que le verdict soit le sien
+  (MiniSim, `choixPresse`) ; (2) césure `hyphens-auto` des lignes du résultat (« sen-tence », « or-ganisation ») ;
+  (3) check-motcle du 27/11 fait échouer les chapeaux « Terme : » des sites déjà validés (7 ici, réécrits).

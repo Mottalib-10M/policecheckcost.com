@@ -1,0 +1,26 @@
+01 / → /en/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /en/national-police-check/
+03 même page, replis ouverts (« 03-en-national-police-check-replis-… »)
+04 /en/police-check-online/
+04 même page, replis ouverts (« 04-en-police-check-online-replis-… »)
+05 /en/criminal-record-check/
+05 même page, replis ouverts (« 05-en-criminal-record-check-replis-… »)
+06 /en/garda-vetting/
+06 même page, replis ouverts (« 06-en-garda-vetting-replis-… »)
+07 /en/police-vetting/
+07 même page, replis ouverts (« 07-en-police-vetting-replis-… »)
+08 /en/international-police-check/
+08 même page, replis ouverts (« 08-en-international-police-check-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /en/national-police-check/ (gestes : cliquer=#outil [data-boutons] button:has-text("Unpaid volunteer work") · cliquer=#outil [data-boutons] button:has-text("Victoria Police"))
+09 même page, replis ouverts (« 09-en-national-police-check-Unpaid-voluntee-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+10 /en/ (gestes : cliquer=#outil [data-boutons] button:has-text("Canada") · cliquer=#outil [data-boutons] button:has-text("A visa, travel or work abroad"))
+10 même page, replis ouverts (« 10-en-Canada-A-visa-travel-or-work-abroad-replis-… »)
+11 /en/canadian-criminal-record-check/ (gestes : cliquer=#outil [data-boutons] button:has-text("A visa, travel or work abroad"))
+11 même page, replis ouverts (« 11-en-canadian-criminal-record-check-A-visa-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+12 /en/garda-vetting/ (gestes : cliquer=#outil [data-boutons] button:has-text("Minor public order") · taper=#p-garda-vetting-ie-vetting-years=9)
+12 même page, replis ouverts (« 12-en-garda-vetting-Minor-public-order-9-replis-… »)
