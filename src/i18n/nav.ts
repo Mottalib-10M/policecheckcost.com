@@ -15,7 +15,7 @@ const MENU: Array<[string, string, string[]]> = [
   ['Old conviction', 'Will it show, and when it stops', ['police-information-check', 'garda-vetting', 'police-vetting']],
   ['Visa abroad', 'Certificates and fingerprint checks', ['international-police-check', 'national-police-clearance', 'canadian-criminal-record-check', 'rcmp-criminal-record-check']],
 ];
-const PAYS: Array<[string, string]> = [['national-police-check', 'Australia'], ['victoria-police-check', 'Australia: Victoria'], ['western-australian-police-clearance', 'Australia: Western Australia'], ['criminal-record-check', 'Canada'], ['garda-vetting', 'Ireland'], ['police-vetting', 'New Zealand']];
+const PAYS: Array<[string, string]> = [['national-police-check', 'Australia'], ['victoria-police-check', 'Australia: Victoria'], ['western-australian-police-clearance', 'Western Australia'], ['criminal-record-check', 'Canada'], ['garda-vetting', 'Ireland'], ['police-vetting', 'New Zealand']];
 export const navCategories = (lang: Locale): NavCategory[] => MENU.map(([l, sub, ids]) => ({ label: l, sub, links: ids.filter((id) => id === 'home' || pageById(id)).map((id) => link(id, lang)) }));
 export const navChoix = (lang: Locale) => ({ label: 'Your country', choisir: 'Your country', options: PAYS.filter(([id]) => pageById(id)).map(([id, l]) => ({ href: route(id, lang), label: l })) });
 export const navDirect = (_lang: Locale): NavLink[] => [];
