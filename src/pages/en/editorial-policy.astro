@@ -5,8 +5,12 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where the police check fees, waiting times and disclosure rules published here come from, who answers for them, how often each source is reread, and what we do after an error." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <section slot="hero" class="hero-band" data-hero>
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-5 sm:pb-8">
+      <h1 class="font-serif text-[1.7rem] font-bold leading-tight text-white sm:text-3xl md:text-4xl">Editorial policy and corrections</h1>
+    </div>
+  </section>
   <div class="prose prose-slate max-w-none">
-    <h1>Editorial policy and corrections</h1>
     <p>Someone who budgets with last year’s fee, or believes an old conviction is hidden when it is not, pays for an out-of-date page. Here is how we keep ours right.</p>
     <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every fee, waiting time and rule on this site. A figure that does not match its source can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>Only primary sources</h2>

@@ -20,7 +20,11 @@ const ex = M.auSpent({ minor: false, years: P.exemple.valeurs.years, prisonMonth
 const ie = M.ieVetting({ districtCourt: true, adult: true, offence: 'other', years: P.exemple.valeurs.years, complied: true, otherConvictions: false });
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <section slot="hero" class="hero-band" data-hero>
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-5 sm:pb-8">
+      <h1 class="font-serif text-[1.7rem] font-bold leading-tight text-white sm:text-3xl md:text-4xl">{h1}</h1>
+    </div>
+  </section>
   <div class="prose prose-slate max-w-none">
     <p>Every fee, waiting time and rule on this site lives in one file, <code>src/data/params-2026.json</code>, read against the official pages on {d(P.retrieved_at)}. No page types a figure by hand: the text and the tools both read that file, so they cannot disagree.</p>
     <h2>1. Fees</h2>

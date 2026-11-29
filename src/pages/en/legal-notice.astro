@@ -6,8 +6,12 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Legal notice – ${SITE_NAMES[lang]}`} description="Who publishes Police Check Cost, who hosts it, what the tools do and do not do, which official pages and statutes are reused, and the limits of liability." lang={lang} noindex={true} breadcrumbs={[{ label: 'Legal notice' }]} showAuthor={false}>
+  <section slot="hero" class="hero-band" data-hero>
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-5 sm:pb-8">
+      <h1 class="font-serif text-[1.7rem] font-bold leading-tight text-white sm:text-3xl md:text-4xl">Legal notice</h1>
+    </div>
+  </section>
   <div class="prose prose-slate max-w-none">
-    <h1>Legal notice</h1>
     <p>Publisher identification under French law (Loi pour la confiance dans l’économie numérique, article 6).</p>
     <h2>Publisher</h2>
     <LegalIdentity lang={lang} />

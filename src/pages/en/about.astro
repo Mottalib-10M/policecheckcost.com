@@ -8,7 +8,11 @@ import { P } from '../../lib/engine/params';
 const lang = 'en';
 ---
 <PageLayout title="Police Check Cost: who is behind the police check tools" description="Who publishes Police Check Cost, why one site covers police checks in Australia, Canada, Ireland and New Zealand, and where each fee, wait and rule comes from." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About {SITE_NAMES[lang]}</h1></header>
+  <section slot="hero" class="hero-band" data-hero>
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-5 sm:pb-8">
+      <h1 class="font-serif text-[1.7rem] font-bold leading-tight text-white sm:text-3xl md:text-4xl">About {SITE_NAMES[lang]}</h1>
+    </div>
+  </section>
   <div class="prose prose-slate max-w-none">
     <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
     <p>{SITE_NAMES[lang]} is published by Radif Partners. It answers the questions people have when a job, a volunteer role or a visa asks for a police check: which check, what it costs, how long it takes, and whether an old conviction will show.</p>

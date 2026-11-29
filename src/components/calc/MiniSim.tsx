@@ -99,7 +99,8 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
     <div data-chrome data-mini={kind} className="not-prose rechner-mini my-8 rounded-xl border border-accent-200 bg-white p-4 shadow-sm sm:p-5">
       <p className="text-base font-semibold text-navy-900">{title ?? spec.title}</p>
       <div className="mt-3 grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
-        <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
+        {/* Formulaire collant (ordinateur) : pas de grand vide à côté d'un long résultat (§17.2). */}
+        <form className="space-y-3 lg:sticky lg:top-20 lg:self-start" onSubmit={(e) => e.preventDefault()}>
           {visibles.filter((i) => !dansRepli(i)).map(champ)}
           {/* probatepoa.com : sous les champs, pas au-dessus (premier champ dans le premier écran sur ordinateur). */}
           {fixes.map((i) => (
@@ -121,7 +122,8 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
             </details>
           )}
         </form>
-        <div aria-live="polite" className="rounded-lg bg-navy-50 p-4">
+        {/* Carte d'attente courte à côté d'un long formulaire : collante elle aussi (§17.2). */}
+        <div aria-live="polite" className={`rounded-lg bg-navy-50 p-4 ${attente || !out ? 'lg:sticky lg:top-20 lg:self-start' : ''}`}>
           {attente || !out ? (
             <div data-attente className="rounded-lg border border-dashed border-navy-300 bg-white px-4 py-5 text-center text-sm text-navy-700">
               <p className="font-semibold text-navy-900">{attente?.choisir}</p>

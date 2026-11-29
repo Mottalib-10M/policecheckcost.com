@@ -6,8 +6,12 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Write to the publisher of Police Check Cost: report a fee that has changed, a rule summed up wrongly, a question on the method, or ask to embed the police check tool." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <section slot="hero" class="hero-band" data-hero>
+    <div class="mx-auto max-w-6xl px-4 pb-6 pt-5 sm:pb-8">
+      <h1 class="font-serif text-[1.7rem] font-bold leading-tight text-white sm:text-3xl md:text-4xl">Contact</h1>
+    </div>
+  </section>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We are not a police service or a law firm: we cannot run a check, speed one up or advise on a particular record.</p>
     <h2>Reporting an error</h2>
     <p>Send the link to the official page or statute that shows a different figure, and the page of ours where you saw it. Please send no details of your own record: we do not need them. What happens next is set out in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
