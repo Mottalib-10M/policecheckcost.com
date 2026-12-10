@@ -10,7 +10,8 @@ export const CURRENCY = 'AUD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026-11-26';
-export const LAST_UPDATED = '2026-11-26';
+// Date du dernier commit qui touche src/ ou data/, écrite par scripts/date-maj.mjs (MASTERFACTORY IV.8.2).
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Publisher of independent police check and criminal record check calculators for Ireland, Canada, Australia and New Zealand"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners reads the fee pages of the police services and justice ministries themselves (the Australian Federal Police and the state police forces, the RCMP and the Parole Board of Canada, the Garda National Vetting Bureau, the New Zealand Ministry of Justice) and the statutes that decide what a check may show: the spent convictions scheme of the Crimes Act 1914, the Criminal Records Act, the Spent Convictions Act 2016 and the Clean Slate Act 2004. From those rules your browser works out which check you need, what it costs, how long it takes and whether an old conviction will appear. No screening company pays for the site, and it gives no legal advice."};
